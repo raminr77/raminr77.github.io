@@ -9,36 +9,16 @@ import { notify } from '@/shared/helpers';
 const COPY_SUCCESS_MESSAGE = 'Share link copied to clipboard!';
 const COPY_ERROR_MESSAGE = 'Failed to copy share link.';
 
+// The Clipboard API only exists in secure contexts (https and localhost), which is
+// everywhere this site is served. A rejected write (e.g. permission denied) surfaces
+// to the user through the error toast in the click handler.
 async function copyToClipboard(text: string): Promise<boolean> {
-  // Modern API requires a secure context (https/localhost).
-  if (typeof navigator !== 'undefined' && navigator.clipboard && window.isSecureContext) {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch {
-      // fall through to legacy fallback
-    }
-  }
+  if (!window.isSecureContext || !navigator.clipboard) return false;
 
-  // Legacy fallback for insecure contexts and older browsers.
-  if (typeof document === 'undefined') return false;
-
-  const textarea = document.createElement('textarea');
-  textarea.value = text;
-  textarea.setAttribute('readonly', '');
-  textarea.style.position = 'fixed';
-  textarea.style.opacity = '0';
-  document.body.appendChild(textarea);
-  textarea.select();
-
-  let success: boolean;
-  try {
-    success = document.execCommand('copy');
-  } catch {
-    success = false;
-  }
-  document.body.removeChild(textarea);
-  return success;
+  return navigator.clipboard.writeText(text).then(
+    () => true,
+    () => false
+  );
 }
 
 interface PostShareProps {

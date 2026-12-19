@@ -79,10 +79,8 @@ export default async function Image({ params }: RouteParams) {
             fontSize: 28,
             lineHeight: 1.35,
             color: 'rgba(255, 255, 255, 0.75)',
-            display: '-webkit-box',
-            WebkitLineClamp: 3,
-            WebkitBoxOrient: 'vertical',
-            overflow: 'hidden'
+            display: 'block',
+            lineClamp: 3
           }}
         >
           {description}

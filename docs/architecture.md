@@ -177,7 +177,7 @@ The resume button no longer links to a static PDF.
   - `X-Frame-Options: SAMEORIGIN`
   - `Referrer-Policy: strict-origin-when-cross-origin`
   - `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`
-  - `Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()`
+  - `Permissions-Policy: camera=(), microphone=(), geolocation=(), browsing-topics=()`
 - `Access-Control-Allow-Origin: *` is allowed only on `/api/*` (public read APIs). It is never combined with `Access-Control-Allow-Credentials`.
 - **CodeQL** is enabled via GitHub's Default Setup (repo Settings → Security → Code scanning). No custom workflow is committed, GitHub manages the schedule and query suite.
 - **Dependency Review Action** comments on dep-changing PRs.

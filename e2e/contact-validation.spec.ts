@@ -4,14 +4,20 @@
  */
 import { expect, test } from '@playwright/test';
 
+const COOKIE_BANNER_TIMEOUT_MS = 2000;
+
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/contact-me/');
   // The cookies banner (z-50) sits at the bottom and can block the submit button.
   // Dismiss it so form interactions are unobstructed.
-  const acceptBtn = page.getByRole('button', { name: 'Accept' });
-  if (await acceptBtn.isVisible({ timeout: 2000 }).catch(() => false)) {
-    await acceptBtn.click();
+  const acceptButton = page.getByRole('button', { name: 'Accept' });
+  const isBannerShown = await acceptButton
+    .waitFor({ state: 'visible', timeout: COOKIE_BANNER_TIMEOUT_MS })
+    .then(() => true)
+    .catch(() => false);
+  if (isBannerShown) {
+    await acceptButton.click();
   }
 });
 

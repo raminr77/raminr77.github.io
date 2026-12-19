@@ -93,7 +93,7 @@ Sets security and CORS headers in one place.
 | `X-Frame-Options`           | `SAMEORIGIN`                                                   |
 | `Referrer-Policy`           | `strict-origin-when-cross-origin`                              |
 | `Strict-Transport-Security` | `max-age=63072000; includeSubDomains; preload`                 |
-| `Permissions-Policy`        | `camera=(), microphone=(), geolocation=(), interest-cohort=()` |
+| `Permissions-Policy`        | `camera=(), microphone=(), geolocation=(), browsing-topics=()` |
 
 **`/api/:path*`**, CORS for the public-read endpoints:
 
