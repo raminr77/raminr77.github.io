@@ -22,7 +22,7 @@ You are a web application security reviewer specializing in **Next.js App Router
   - `X-Frame-Options: SAMEORIGIN`
   - `Referrer-Policy: strict-origin-when-cross-origin`
   - `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`
-  - `Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()`
+  - `Permissions-Policy: camera=(), microphone=(), geolocation=(), browsing-topics=()`
 - `Access-Control-Allow-Origin: *` is OK for public-read APIs but never combine with `Access-Control-Allow-Credentials: true`.
 - CSP: not yet strict in this repo (acknowledged tech debt). If the user wants to add one, plan for inline GTM scripts → nonce-based CSP via `next/script` `nonce` attribute + middleware.
 

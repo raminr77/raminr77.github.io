@@ -9,8 +9,6 @@
     },
     "assert": {
       "assertions": {
-        "uses-rel-preconnect": "off",
-        "uses-responsive-images": "off",
         "non-composited-animations": "off",
         "categories:seo": ["error", { "minScore": 0.9 }],
         "categories:performance": ["warn", { "minScore": 0.85 }],

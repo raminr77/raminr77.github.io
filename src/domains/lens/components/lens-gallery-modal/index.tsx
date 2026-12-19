@@ -166,7 +166,8 @@ export function LensGalleryModal({
                 </video>
               ) : (
                 <Image
-                  priority
+                  loading="eager"
+                  fetchPriority="high"
                   width={1400}
                   height={900}
                   quality={90}

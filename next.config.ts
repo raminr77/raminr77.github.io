@@ -93,7 +93,7 @@ const config: NextConfig = {
           },
           {
             key: 'Permissions-Policy',
-            value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()'
+            value: 'camera=(), microphone=(), geolocation=(), browsing-topics=()'
           }
         ]
       },
@@ -147,10 +147,6 @@ const config: NextConfig = {
         destination: 'https://ramiiin.ir/csv-row-printer/'
       }
     ];
-  },
-
-  sassOptions: {
-    silenceDeprecations: ['legacy-js-api']
   }
 };
 
