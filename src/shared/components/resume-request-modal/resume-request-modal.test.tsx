@@ -22,6 +22,13 @@ jest.mock('react-google-recaptcha-v3', () => ({
   })
 }));
 
+// A site key in the developer's own .env would otherwise change what the form renders.
+jest.mock('@/shared/constants', () => {
+  const constants =
+    jest.requireActual<typeof import('@/shared/constants')>('@/shared/constants');
+  return { ...constants, ENV: { ...constants.ENV, GOOGLE_RECAPTCHA_SITE_KEY: '' } };
+});
+
 const DOWNLOAD_URL = 'https://cdn.test/cv.pdf';
 
 describe('<ResumeRequestModal />', () => {

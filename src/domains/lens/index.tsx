@@ -4,13 +4,10 @@ import { LENS_DATA, LENS_ITEMS, type LensItem } from '@/data';
 import { ContentContainer } from '@/layout/components';
 import { PAGE_SIZE, PageHeader, Pagination } from '@/shared/components';
 import { ROUTES } from '@/shared/constants';
+import { getPageCanonical, resolvePage } from '@/shared/helpers/pagination';
 import { type RawSearchParams, firstSearchParam } from '@/shared/helpers/search-params';
 
 import { LensCard, LensEmptyBlock } from './components';
-
-export const metadata: Metadata = {
-  title: LENS_DATA.title
-};
 
 // Pre-sorted at module level, static data, no need to sort on every render
 const SORTED_LENS_ITEMS: LensItem[] = [...LENS_ITEMS].sort(
@@ -21,13 +18,32 @@ interface LensPageProps {
   searchParams: Promise<RawSearchParams>;
 }
 
+export async function generateMetadata({
+  searchParams
+}: LensPageProps): Promise<Metadata> {
+  const params = await searchParams;
+  const { page } = resolvePage(
+    firstSearchParam(params.page),
+    SORTED_LENS_ITEMS.length,
+    PAGE_SIZE
+  );
+
+  return {
+    title: LENS_DATA.title,
+    description:
+      'Photos and moments from the life and work of Ramin Rezaei: tech events, team days, and life in Sweden.',
+    alternates: { canonical: getPageCanonical(ROUTES.LENS, page) }
+  };
+}
+
 export async function LensPage({ searchParams }: LensPageProps) {
   const params = await searchParams;
-  const page = Math.max(1, Number(firstSearchParam(params.page)) || 1);
-
-  const totalPages = Math.ceil(SORTED_LENS_ITEMS.length / PAGE_SIZE);
-  const safePage = Math.min(page, Math.max(1, totalPages));
-  const items = SORTED_LENS_ITEMS.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+  const { page, totalPages } = resolvePage(
+    firstSearchParam(params.page),
+    SORTED_LENS_ITEMS.length,
+    PAGE_SIZE
+  );
+  const items = SORTED_LENS_ITEMS.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   return (
     <ContentContainer className="text-center">
@@ -45,7 +61,7 @@ export async function LensPage({ searchParams }: LensPageProps) {
         ))}
       </div>
 
-      <Pagination page={safePage} totalPages={totalPages} basePath={ROUTES.LENS} />
+      <Pagination page={page} totalPages={totalPages} basePath={ROUTES.LENS} />
     </ContentContainer>
   );
 }

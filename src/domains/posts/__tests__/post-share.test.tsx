@@ -17,6 +17,7 @@ jest.mock('@/shared/helpers', () => ({
 }));
 
 jest.mock('@/shared/constants', () => ({
+  ROUTES: { POSTS: '/posts' },
   GTM_EVENTS: { POST_CARD: (label: string) => label }
 }));
 

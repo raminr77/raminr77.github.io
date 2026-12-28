@@ -35,7 +35,7 @@ jest.mock('@next/third-parties/google', () => ({
 }));
 
 jest.mock('@/shared/constants', () => ({
-  ROUTES: { POSTS: '/posts/' },
+  ROUTES: { POSTS: '/posts' },
   GTM_EVENTS: { POST_CARD: (label: string) => label }
 }));
 
@@ -63,7 +63,7 @@ describe('<PostCard />', () => {
       .getAllByRole('link')
       .find((l) => l.getAttribute('href')?.includes('/posts/7'));
     expect(link).toBeDefined();
-    expect(link).toHaveAttribute('href', '/posts/7?slug=react-guide');
+    expect(link).toHaveAttribute('href', '/posts/7');
   });
 
   it('renders a truncated description when over 210 chars', () => {

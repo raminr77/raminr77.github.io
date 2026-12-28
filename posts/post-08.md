@@ -6,7 +6,7 @@ date: 2025-08-15
 category: Experience
 slug: The-Complete-and-Practical-Code-Review-Checklist
 title: The Complete and Practical Code Review Checklist
-description: A comprehensive guide for conducting effective code reviews, combining a technical checklist with process-oriented best practices.
+description: A practical code review checklist covering functionality, readability, performance, and security, plus how to give feedback your team will actually use.
 tags:
   - Software Engineering
   - Code Review

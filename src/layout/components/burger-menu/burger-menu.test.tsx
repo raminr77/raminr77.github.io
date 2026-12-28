@@ -63,7 +63,7 @@ describe('<BurgerMenu />', () => {
   });
 
   it('hides the page title block once the menu is open', async () => {
-    mockUsePathname.mockReturnValue('/posts/');
+    mockUsePathname.mockReturnValue('/posts');
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
     render(<BurgerMenu />);
 

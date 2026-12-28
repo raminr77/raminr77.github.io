@@ -75,7 +75,7 @@
     "@types/webpack-bundle-analyzer": "^4.7.0",
     "@typescript/native": "npm:typescript@^7.1.2",
     "babel-plugin-react-compiler": "^1.0.0",
-    "eslint": "^10.17.0",
+    "eslint": "catalog:",
     "eslint-config-prettier": "^10.2.0",
     "husky": "^9.1.7",
     "jest": "^30.5.2",

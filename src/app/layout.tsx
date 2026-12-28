@@ -66,9 +66,8 @@ export const metadata: Metadata = {
     capable: true
   },
   metadataBase: new URL(PERSONAL_DATA.url),
-  alternates: {
-    canonical: PERSONAL_DATA.url
-  },
+  // `alternates.canonical` and `openGraph.url` are deliberately missing: nested pages
+  // inherit them, which would declare every page a duplicate of the homepage.
   robots: {
     index: true,
     follow: true,
@@ -83,7 +82,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: PERSONAL_DATA.url,
     siteName: PERSONAL_DATA.fullName,
     description: PERSONAL_DATA.pageDescription,
     title: `${PERSONAL_DATA.fullName} | ${PERSONAL_DATA.title}`,

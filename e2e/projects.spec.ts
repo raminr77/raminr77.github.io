@@ -10,7 +10,12 @@ test.beforeEach(async ({ page }) => {
 
 test('projects page loads and shows the page heading', async ({ page }) => {
   await expect(page).toHaveURL(/\/projects\/?$/);
-  await expect(page.getByText(/projects/i).first()).toBeVisible();
+  await expect(
+    page
+      .locator('main')
+      .getByText(/projects/i)
+      .first()
+  ).toBeVisible();
 });
 
 test('at least one project card is visible', async ({ page }) => {

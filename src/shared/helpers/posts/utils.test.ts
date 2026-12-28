@@ -3,14 +3,23 @@ import type { PostMetadata } from '@/shared/types/post';
 import {
   filterPostsByKey,
   generateFilteredPostUrl,
+  generatePostUrl,
   postSorter,
   readingTime,
   searchPosts
 } from './utils';
 
 jest.mock('@/shared/constants', () => ({
-  ROUTES: { POSTS: '/posts/' }
+  ROUTES: { POSTS: '/posts' }
 }));
+
+// ─── generatePostUrl ────────────────────────────────────────────────────────
+
+describe('generatePostUrl', () => {
+  it('has no trailing slash or query, matching the canonical URL', () => {
+    expect(generatePostUrl(8)).toBe('/posts/8');
+  });
+});
 
 // ─── generateFilteredPostUrl ────────────────────────────────────────────────
 

@@ -1,5 +1,7 @@
 import { PERSONAL_DATA } from '@/data';
+import { ROUTES } from '@/shared/constants';
 import { getPosts } from '@/shared/helpers/posts/get-posts';
+import { generatePostUrl } from '@/shared/helpers/posts/utils';
 
 const SITE_URL = PERSONAL_DATA.url.replace(/\/$/, '');
 const FEED_URL = `${SITE_URL}/feed.xml`;
@@ -27,7 +29,7 @@ export function GET(): Response {
 
   const items = posts
     .map((post) => {
-      const link = `${SITE_URL}/posts/${post.id}/`;
+      const link = `${SITE_URL}${generatePostUrl(post.id)}`;
       return `
     <item>
       <title>${escapeXml(post.title)}</title>
@@ -45,7 +47,7 @@ export function GET(): Response {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>${escapeXml(`${PERSONAL_DATA.fullName} - Blog`)}</title>
-    <link>${SITE_URL}/posts/</link>
+    <link>${SITE_URL}${ROUTES.POSTS}</link>
     <description>${escapeXml(PERSONAL_DATA.pageDescription)}</description>
     <language>en-us</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>

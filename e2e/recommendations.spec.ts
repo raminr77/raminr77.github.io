@@ -10,7 +10,12 @@ test.beforeEach(async ({ page }) => {
 
 test('recommendations page loads with the page heading', async ({ page }) => {
   await expect(page).toHaveURL(/\/recommendations\/?$/);
-  await expect(page.getByText(/recommendations/i).first()).toBeVisible();
+  await expect(
+    page
+      .locator('main')
+      .getByText(/recommendations/i)
+      .first()
+  ).toBeVisible();
 });
 
 test('at least one LinkedIn link is visible', async ({ page }) => {

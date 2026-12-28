@@ -35,7 +35,12 @@ test('journey page loads with content', async ({ page }) => {
 
   await expect(page).toHaveURL(/\/journey\/?$/);
   // Page header title
-  await expect(page.getByText(/journey/i).first()).toBeVisible();
+  await expect(
+    page
+      .locator('main')
+      .getByText(/journey/i)
+      .first()
+  ).toBeVisible();
 });
 
 test('projects page loads with project cards', async ({ page }) => {
@@ -45,7 +50,12 @@ test('projects page loads with project cards', async ({ page }) => {
   // At least one project title is visible
   await expect(page.locator('main').first()).toBeVisible();
   // Projects page has a heading
-  await expect(page.getByText(/projects/i).first()).toBeVisible();
+  await expect(
+    page
+      .locator('main')
+      .getByText(/projects/i)
+      .first()
+  ).toBeVisible();
 });
 
 test('about me page loads with content and resume button', async ({ page }) => {
@@ -69,7 +79,12 @@ test('recommendations page loads with cards', async ({ page }) => {
   await page.goto('/recommendations/');
 
   await expect(page).toHaveURL(/\/recommendations\/?$/);
-  await expect(page.getByText(/recommendations/i).first()).toBeVisible();
+  await expect(
+    page
+      .locator('main')
+      .getByText(/recommendations/i)
+      .first()
+  ).toBeVisible();
   // At least one LinkedIn link is visible
   await expect(page.getByRole('link', { name: /linkedin/i }).first()).toBeVisible();
 });

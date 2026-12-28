@@ -2,8 +2,9 @@ import { clsx } from 'clsx';
 
 import { PostTags } from '@/domains/posts/components/post-tags';
 import { TrackedLink } from '@/shared/components';
-import { GTM_EVENTS, ROUTES } from '@/shared/constants';
+import { GTM_EVENTS } from '@/shared/constants';
 import { animator } from '@/shared/helpers';
+import { generatePostUrl } from '@/shared/helpers/posts/utils';
 import type { PostMetadata } from '@/shared/types/post';
 
 import { PostCategory } from '../post-category';
@@ -23,11 +24,11 @@ export function PostCard({
   animationDelay = 1,
   disabledAnimation = false
 }: PostCardProps) {
-  const { id, title, slug, description, tags, date, isActive, category } = data;
+  const { id, title, description, tags, date, isActive, category } = data;
 
   if (!isActive) return null;
 
-  const postDetailUrl = `${ROUTES.POSTS}${id}?slug=${slug}`;
+  const postDetailUrl = generatePostUrl(id);
   const shortDescription =
     description.length > DESCRIPTION_LIMIT
       ? `${description.substring(0, DESCRIPTION_LIMIT)}...`

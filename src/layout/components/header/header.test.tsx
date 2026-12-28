@@ -82,7 +82,7 @@ describe('<Header />', () => {
   });
 
   it('adds backdrop-blur on non-home pathnames', () => {
-    mockUsePathname.mockReturnValue('/posts/');
+    mockUsePathname.mockReturnValue('/posts');
     const { container } = render(<Header />);
     const header = container.querySelector('header');
     expect(header?.className).toContain('backdrop-blur-sm');

@@ -28,6 +28,10 @@ export function readingTime(text: string) {
   return Math.ceil(words / wpm);
 }
 
+export function generatePostUrl(postId: number): string {
+  return `${ROUTES.POSTS}/${postId}`;
+}
+
 export function generateFilteredPostUrl(filters: { tag?: string; category?: string }) {
   if (!filters.tag && !filters.category) {
     return ROUTES.POSTS;

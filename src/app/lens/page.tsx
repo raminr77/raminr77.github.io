@@ -1,5 +1,5 @@
-import { LensPage, metadata } from '@/domains/lens';
+import { LensPage, generateMetadata } from '@/domains/lens';
 
-export { metadata };
+export { generateMetadata };
 
 export default LensPage;

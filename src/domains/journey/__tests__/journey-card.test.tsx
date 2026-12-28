@@ -40,13 +40,13 @@ jest.mock('@/shared/components', () => ({
 jest.mock('@/shared/constants', () => ({
   ROUTES: {
     HOME: '/',
-    LENS: '/lens/',
-    POSTS: '/posts/',
-    JOURNEY: '/journey/',
-    PROJECTS: '/projects/',
-    ABOUT_ME: '/about-me/',
-    CONTACT_ME: '/contact-me/',
-    RECOMMENDATIONS: '/recommendations/'
+    LENS: '/lens',
+    POSTS: '/posts',
+    JOURNEY: '/journey',
+    PROJECTS: '/projects',
+    ABOUT_ME: '/about-me',
+    CONTACT_ME: '/contact-me',
+    RECOMMENDATIONS: '/recommendations'
   },
   GTM_EVENTS: {
     CHECK_EXPERIENCE: (label: string) => ({ event: 'check_experience', label })

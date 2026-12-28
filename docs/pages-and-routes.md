@@ -110,10 +110,14 @@ These routes exist alongside the human-readable pages.
 
 ## Redirects
 
-Configured in `next.config.ts`. All are 301 (permanent).
+Configured in `next.config.ts`. All are 308 (permanent).
+
+Requests to `www.raminrezaei.se`, `raminrezaei.ir`, `ramiin.se`, and their `www` variants redirect to the same path on `https://raminrezaei.se`. They serve the same deployment, and Google was indexing them as copies.
 
 | Old URL                | New URL                                   |
 | ---------------------- | ----------------------------------------- |
+| `/about`               | `/about-me`                               |
+| `/contact`             | `/contact-me`                             |
 | `/skills`              | `/journey`                                |
 | `/experiences`         | `/journey`                                |
 | `/educations`          | `/journey`                                |

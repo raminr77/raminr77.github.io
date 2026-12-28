@@ -7,6 +7,7 @@ import { ContentContainer } from '@/layout/components';
 import { PAGE_SIZE, PageHeader, Pagination } from '@/shared/components';
 import { ROUTES } from '@/shared/constants';
 import { animator } from '@/shared/helpers';
+import { getPageCanonical, resolvePage } from '@/shared/helpers/pagination';
 import { getPosts } from '@/shared/helpers/posts/get-posts';
 import { type RawSearchParams, firstSearchParam } from '@/shared/helpers/search-params';
 import type { PostFilters, PostMetadata } from '@/shared/types/post';
@@ -17,27 +18,52 @@ interface PostListPageProps {
   searchParams: Promise<RawSearchParams>;
 }
 
-export const metadata: Metadata = {
-  title: 'Posts'
-};
+function getActiveFilters(params: RawSearchParams): PostFilters | null {
+  const tag = firstSearchParam(params.tag);
+  const category = firstSearchParam(params.category);
+  return category || tag ? { category, tag } : null;
+}
+
+// Filtered views only rearrange posts that the main list already has, so they all
+// share its canonical.
+function getCanonical(params: RawSearchParams): string {
+  if (getActiveFilters(params)) return ROUTES.POSTS;
+
+  const { page } = resolvePage(
+    firstSearchParam(params.page),
+    getPosts().data.length,
+    PAGE_SIZE
+  );
+  return getPageCanonical(ROUTES.POSTS, page);
+}
+
+export async function generateMetadata({
+  searchParams
+}: PostListPageProps): Promise<Metadata> {
+  return {
+    title: 'Posts',
+    description:
+      'Articles by Ramin Rezaei on React, Next.js, CSS, databases, algorithms, code review, and life as a software engineer.',
+    alternates: { canonical: getCanonical(await searchParams) }
+  };
+}
 
 export async function PostListPage({ searchParams }: PostListPageProps) {
   const params = await searchParams;
-  const tag = firstSearchParam(params.tag);
-  const category = firstSearchParam(params.category);
-  const page = Math.max(1, Number(firstSearchParam(params.page)) || 1);
-
-  const filters: PostFilters | null = category || tag ? { category, tag } : null;
+  const filters = getActiveFilters(params);
 
   const { data: allPosts, categories } = getPosts(filters);
 
-  const totalPages = Math.ceil(allPosts.length / PAGE_SIZE);
-  const safePage = Math.min(page, Math.max(1, totalPages));
-  const posts = allPosts.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+  const { page, totalPages } = resolvePage(
+    firstSearchParam(params.page),
+    allPosts.length,
+    PAGE_SIZE
+  );
+  const posts = allPosts.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   const paginationParams: Record<string, string> = {};
-  if (category) paginationParams.category = category;
-  if (tag) paginationParams.tag = tag;
+  if (filters?.category) paginationParams.category = filters.category;
+  if (filters?.tag) paginationParams.tag = filters.tag;
 
   return (
     <ContentContainer animationName="fadeIn" className="relative">
@@ -65,7 +91,7 @@ export async function PostListPage({ searchParams }: PostListPageProps) {
       </div>
 
       <Pagination
-        page={safePage}
+        page={page}
         totalPages={totalPages}
         basePath={ROUTES.POSTS}
         searchParams={paginationParams}

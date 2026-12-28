@@ -7,13 +7,10 @@ import { ContentContainer } from '@/layout/components';
 import { PAGE_SIZE, PageHeader, Pagination } from '@/shared/components';
 import { ROUTES } from '@/shared/constants';
 import { animator } from '@/shared/helpers';
+import { getPageCanonical, resolvePage } from '@/shared/helpers/pagination';
 import { type RawSearchParams, firstSearchParam } from '@/shared/helpers/search-params';
 
 import { ProjectCard, ProjectsFooter } from './components';
-
-export const metadata: Metadata = {
-  title: 'Projects'
-};
 
 // Sorted by id descending so the highest id (most recently added) appears first
 const SORTED_PROJECTS = [...PROJECTS_DATA.items].sort((a, b) => b.id - a.id);
@@ -22,16 +19,32 @@ interface ProjectsPageProps {
   searchParams: Promise<RawSearchParams>;
 }
 
+export async function generateMetadata({
+  searchParams
+}: ProjectsPageProps): Promise<Metadata> {
+  const params = await searchParams;
+  const { page } = resolvePage(
+    firstSearchParam(params.page),
+    SORTED_PROJECTS.length,
+    PAGE_SIZE
+  );
+
+  return {
+    title: 'Projects',
+    description:
+      'Projects built by Ramin Rezaei, from web platforms and PWAs to an AI drone system and small developer tools.',
+    alternates: { canonical: getPageCanonical(ROUTES.PROJECTS, page) }
+  };
+}
+
 export async function ProjectsPage({ searchParams }: ProjectsPageProps) {
   const params = await searchParams;
-  const page = Math.max(1, Number(firstSearchParam(params.page)) || 1);
-
-  const totalPages = Math.ceil(SORTED_PROJECTS.length / PAGE_SIZE);
-  const safePage = Math.min(page, Math.max(1, totalPages));
-  const projects = SORTED_PROJECTS.slice(
-    (safePage - 1) * PAGE_SIZE,
-    safePage * PAGE_SIZE
+  const { page, totalPages } = resolvePage(
+    firstSearchParam(params.page),
+    SORTED_PROJECTS.length,
+    PAGE_SIZE
   );
+  const projects = SORTED_PROJECTS.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   return (
     <ContentContainer>
@@ -43,7 +56,7 @@ export async function ProjectsPage({ searchParams }: ProjectsPageProps) {
         ))}
       </div>
 
-      <Pagination page={safePage} totalPages={totalPages} basePath={ROUTES.PROJECTS} />
+      <Pagination page={page} totalPages={totalPages} basePath={ROUTES.PROJECTS} />
 
       <div
         className={clsx(
