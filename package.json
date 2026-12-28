@@ -1,6 +1,6 @@
 {
   "name": "raminrezaei",
-  "version": "7.7.0",
+  "version": "7.7.1",
   "private": true,
   "scripts": {
     "start": "next start",
@@ -30,7 +30,7 @@
     "@gsap/react": "^2.1.2",
     "@next/bundle-analyzer": "^16.5.3",
     "@next/third-parties": "^16.5.3",
-    "@sentry/nextjs": "^11.28.0",
+    "@sentry/nextjs": "^11.29.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@vercel/speed-insights": "^2.1.1",
     "animate.css": "^4.1.1",
@@ -40,7 +40,7 @@
     "gsap": "^3.15.1",
     "highlight.js": "^11.13.0",
     "highlightjs-copy": "^1.0.6",
-    "markdown-to-jsx": "^9.12.0",
+    "markdown-to-jsx": "^9.12.1",
     "motion": "^15.0.3",
     "next": "^16.5.3",
     "qs": "^6.17.2",
@@ -81,18 +81,18 @@
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
     "lighthouse": "^13.9.1",
-    "lint-staged": "^17.7.0",
+    "lint-staged": "^17.7.1",
     "postcss": "^8.5.35",
     "prettier": "3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "sass": "^2.2.0",
+    "sass": "^2.3.0",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
-    "ts-jest": "^29.4.15",
+    "ts-jest": "^29.4.16",
     "ts-node": "^10.9.2",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "typescript-eslint": "^8.76.0",
-    "webpack": "^5.114.1",
+    "typescript-eslint": "^8.77.0",
+    "webpack": "^5.114.4",
     "webpack-bundle-analyzer": "^5.4.3"
   },
   "browserslist": {
@@ -109,5 +109,5 @@
       "last 1 safari version"
     ]
   },
-  "packageManager": "pnpm@12.30.1"
+  "packageManager": "pnpm@12.31.0"
 }
