@@ -7,6 +7,7 @@ export const ABOUT_ME_CONTENT_TYPE = {
 
 export const ABOUT_ME_COMPONENT_NAMES = {
   recommendations: 'recommendations',
+  mentorship: 'mentorship',
   competition: 'competition'
 } as const;
 
@@ -69,7 +70,7 @@ export const ABOUT_ME_DATA: {
       height: 500,
       className: 'w-full rounded',
       type: ABOUT_ME_CONTENT_TYPE.image,
-      url: '/images/personal-images/sinch.webp',
+      url: '/images/personal-images/sinch-coffe.webp',
       tooltip: 'Team building and after work at Sinch - 2026',
       title:
         'Ramin Rezaei - team building and after work at Sinch - Senior Software Engineer'
@@ -107,6 +108,10 @@ export const ABOUT_ME_DATA: {
     {
       type: ABOUT_ME_CONTENT_TYPE.text,
       data: 'I genuinely enjoy <strong>mentoring and working with others</strong>. I’ve supported junior developers, contributed to bootcamps, and shared my experience along the way. I believe strong teams are built through collaboration, trust, and continuous learning.'
+    },
+    {
+      type: ABOUT_ME_CONTENT_TYPE.component,
+      name: ABOUT_ME_COMPONENT_NAMES.mentorship
     },
     {
       type: ABOUT_ME_CONTENT_TYPE.text,

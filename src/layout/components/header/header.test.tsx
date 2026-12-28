@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import { Header } from './index';
@@ -28,30 +28,9 @@ jest.mock('@/shared/helpers', () => ({
   animator: () => ''
 }));
 
-// jsdom returns an all-zero rect from getBoundingClientRect, which makes
-// motion's shared-layoutId FLIP projection math never converge, so the
-// exiting <li>'s underline never unmounts. Fake distinct, non-zero rects per
-// call so the projection settles and the exit animation actually completes.
-let boundingClientRectCallCount = 0;
-
 beforeEach(() => {
   mockSendGTMEvent.mockClear();
   mockUsePathname.mockReturnValue('/');
-  boundingClientRectCallCount = 0;
-  jest.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(() => {
-    boundingClientRectCallCount += 1;
-    return {
-      height: 2,
-      width: 100,
-      left: 0,
-      bottom: 2,
-      right: 100,
-      top: boundingClientRectCallCount,
-      x: 0,
-      y: boundingClientRectCallCount,
-      toJSON: () => ({})
-    };
-  });
 });
 
 describe('<Header />', () => {
@@ -88,46 +67,41 @@ describe('<Header />', () => {
     expect(header?.className).toContain('backdrop-blur-sm');
   });
 
-  it('shows the sliding underline under a hovered nav link', async () => {
+  it('shows the underline under a hovered nav link', async () => {
     const user = userEvent.setup();
     render(<Header />);
+    expect(screen.getByTestId('nav-underline')).toHaveClass('opacity-0');
 
     await user.hover(screen.getAllByRole('link')[0]);
 
-    expect(screen.getByTestId('nav-underline')).toBeInTheDocument();
+    expect(screen.getByTestId('nav-underline')).toHaveClass('opacity-100');
   });
 
-  it('keeps a single underline instance when hover moves to another link', async () => {
+  it('moves the same underline element when hover goes to another link', async () => {
     const user = userEvent.setup();
     render(<Header />);
-    const links = screen.getAllByRole('link');
+    const [firstLink, secondLink] = screen.getAllByRole('link');
+    const secondItem = secondLink.closest('li') as HTMLLIElement;
+    Object.defineProperty(secondItem, 'offsetLeft', { value: 120 });
+    Object.defineProperty(secondItem, 'offsetWidth', { value: 80 });
 
-    await user.hover(links[0]);
-    await user.hover(links[1]);
+    await user.hover(firstLink);
+    const underline = screen.getByTestId('nav-underline');
+    await user.hover(secondLink);
 
-    await waitFor(
-      () => {
-        expect(screen.getAllByTestId('nav-underline')).toHaveLength(1);
-      },
-      { timeout: 2000 }
-    );
+    expect(screen.getByTestId('nav-underline')).toBe(underline);
+    expect(underline.style.transform).toContain('translate(120px');
+    expect(underline.style.transform).toContain('scaleX(80)');
   });
 
-  it('removes the underline once the mouse leaves the menu', async () => {
+  it('hides the underline once the mouse leaves the menu', async () => {
     const user = userEvent.setup();
     render(<Header />);
-    const links = screen.getAllByRole('link');
+    const [firstLink] = screen.getAllByRole('link');
 
-    await user.hover(links[0]);
-    expect(screen.getByTestId('nav-underline')).toBeInTheDocument();
+    await user.hover(firstLink);
+    await user.unhover(firstLink);
 
-    await user.unhover(links[0]);
-
-    await waitFor(
-      () => {
-        expect(screen.queryByTestId('nav-underline')).not.toBeInTheDocument();
-      },
-      { timeout: 2000 }
-    );
+    expect(screen.getByTestId('nav-underline')).toHaveClass('opacity-0');
   });
 });

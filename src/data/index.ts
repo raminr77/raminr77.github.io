@@ -7,3 +7,4 @@ export * from './projects';
 export * from './journey';
 export * from './general';
 export * from './lens';
+export * from './mentorship';

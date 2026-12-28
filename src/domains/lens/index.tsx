@@ -6,7 +6,6 @@ import { PAGE_SIZE, PageHeader, Pagination } from '@/shared/components';
 import { ROUTES } from '@/shared/constants';
 import { getPageCanonical, resolvePage } from '@/shared/helpers/pagination';
 import { type RawSearchParams, firstSearchParam } from '@/shared/helpers/search-params';
-import { getStaggerDelay } from '@/shared/helpers/stagger-delay';
 
 import { LensCard, LensEmptyBlock } from './components';
 
@@ -14,6 +13,9 @@ import { LensCard, LensEmptyBlock } from './components';
 const SORTED_LENS_ITEMS: LensItem[] = [...LENS_ITEMS].sort(
   (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
 );
+
+// Two desktop rows, which is what fits on the first screen.
+const PRIORITY_CARD_COUNT = 6;
 
 interface LensPageProps {
   searchParams: Promise<RawSearchParams>;
@@ -58,7 +60,7 @@ export async function LensPage({ searchParams }: LensPageProps) {
 
       <div className="mt-4 overflow-hidden grid grid-cols-3 max-md:grid-cols-1 max-lg:grid-cols-2 gap-2 z-0">
         {items.map((item: LensItem, index: number) => (
-          <LensCard key={item.id} data={item} animationDelay={getStaggerDelay(index)} />
+          <LensCard key={item.id} data={item} isPriority={index < PRIORITY_CARD_COUNT} />
         ))}
       </div>
 

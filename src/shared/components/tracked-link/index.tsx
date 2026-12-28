@@ -1,6 +1,6 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 
 import Link, { type LinkProps } from 'next/link';
 
@@ -11,6 +11,7 @@ interface TrackedLinkProps extends LinkProps {
   className?: string;
   rel?: string;
   target?: string;
+  style?: CSSProperties;
   trackingPayload: Parameters<typeof sendGTMEvent>[0];
 }
 

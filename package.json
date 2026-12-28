@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "start": "next start",
-    "build": "next build",
+    "build": "pnpm run sync:mentorship && next build",
+    "sync:mentorship": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/sync-mentorship/index.ts",
     "dev": "next dev --turbopack",
     "dev-https": "next dev --experimental-https",
     "build:analyze": "ANALYZE=true next build --webpack",

@@ -5,29 +5,22 @@ import { clsx } from 'clsx';
 import type { RecommendationItem } from '@/data';
 import { TrackedAnchor } from '@/shared/components';
 import { GTM_EVENTS } from '@/shared/constants';
-import { animator } from '@/shared/helpers';
 
 import styles from './recommendation-card.module.scss';
 
 interface RecommendationCardProps {
   data: RecommendationItem;
-  animationDelay?: string;
 }
 
-export function RecommendationCard({
-  data,
-  animationDelay = '0s'
-}: RecommendationCardProps) {
+export function RecommendationCard({ data }: RecommendationCardProps) {
   const { url, text, date, title, caption, fullName, imageURL } = data;
   const trackingPayload = GTM_EVENTS.LINKEDIN_RECOMMENDATION(fullName);
 
   return (
     <div
       id={`item-${data.id}`}
-      style={{ animationDelay }}
       className={clsx(
         'relative w-full flex flex-col items-start gap-3 rounded-r-md border border-slate-300/30 bg-white/60 p-6 shadow-md backdrop-blur-sm scroll-mt-[100px] transition-all duration-500 hover:border-amber-500/40 hover:shadow-lg dark:border-slate-100/10 dark:bg-black/40 dark:hover:border-amber-500/40',
-        animator({ name: 'fadeIn' }),
         styles['recommendation-card']
       )}
     >

@@ -1,26 +1,17 @@
 import { clsx } from 'clsx';
 
 import type { ProjectItem } from '@/data';
-import { animator } from '@/shared/helpers';
 
 import { ProjectCardDemoLink } from './project-card-demo-link';
 
-export function ProjectCard({
-  data,
-  animationDelay = 0
-}: {
+interface ProjectCardProps {
   data: ProjectItem;
-  animationDelay?: number;
-}) {
+}
+
+export function ProjectCard({ data }: ProjectCardProps) {
   const { role, title, stack, url, isPrivate, description } = data;
   return (
-    <div
-      className={clsx(
-        'flex flex-col bg-transparent p-4 shadow backdrop-blur-sm duration-500 hover:bg-slate-300/10 justify-between border border-slate-300/40',
-        animator({ name: 'fadeIn' })
-      )}
-      style={{ animationDelay: `${animationDelay}s` }}
-    >
+    <div className="flex flex-col bg-transparent p-4 shadow backdrop-blur-sm duration-500 hover:bg-slate-300/10 justify-between border border-slate-300/40">
       <div className="mb-3 flex flex-col gap-2">
         <p className="font-title">{title}</p>
         <span>{role}</span>

@@ -9,7 +9,6 @@ import { ROUTES } from '@/shared/constants';
 import { animator } from '@/shared/helpers';
 import { getPageCanonical, resolvePage } from '@/shared/helpers/pagination';
 import { type RawSearchParams, firstSearchParam } from '@/shared/helpers/search-params';
-import { getStaggerDelay } from '@/shared/helpers/stagger-delay';
 
 import { ProjectCard, ProjectsFooter } from './components';
 
@@ -52,12 +51,8 @@ export async function ProjectsPage({ searchParams }: ProjectsPageProps) {
       <PageHeader title={PROJECTS_DATA.title} description={PROJECTS_DATA.description} />
 
       <div className="mt-8 grid grid-cols-3 gap-4 overflow-hidden max-lg:grid-cols-2 max-md:grid-cols-1">
-        {projects.map((item: ProjectItem, index: number) => (
-          <ProjectCard
-            key={item.id}
-            data={item}
-            animationDelay={getStaggerDelay(index)}
-          />
+        {projects.map((item: ProjectItem) => (
+          <ProjectCard key={item.id} data={item} />
         ))}
       </div>
 

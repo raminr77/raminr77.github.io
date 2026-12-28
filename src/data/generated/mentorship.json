@@ -1,0 +1,473 @@
+{
+  "reviews": [
+    {
+      "rating": 4,
+      "tags": [
+        "Positive attitude",
+        "Clear",
+        "Resourceful"
+      ],
+      "text": "I had a mock interview session with Ramin to prepare for my system design interview. His calm and thorough communication helped me better understand system design concepts. I appreciated how he approached problems from the user's perspective, connecting user needs with service design, data modelling, and technical decisions to create a better user experience.\n\nI'm really glad we had the chance to connect!",
+      "id": "575473eab11f9d57ac90ca9cbc0df29c-1797350603096",
+      "date": "December 15, 2026",
+      "fullName": "Zoha Fard",
+      "imageURL": "https://adplist-bucket.s3.amazonaws.com/media/profile_photos/697aaf202e17459b838b7936dd98f5306UZpp.webp",
+      "title": "Product Engineer"
+    },
+    {
+      "rating": 4,
+      "tags": [
+        "Insightful",
+        "Clear",
+        "Professional",
+        "Encouraging"
+      ],
+      "text": "Ramin is an excellent mentor. He communicates clearly and makes complex feedback easy to act on. He gave me thoughtful, detailed notes on my resume and offered practical suggestions for presenting my experience more effectively. I left our session with a clear plan and more confidence in my job search. I highly recommend him to anyone looking for honest, constructive guidance.",
+      "id": "1f22f699c689b6488055b846fc6c6a82-1794411544139",
+      "date": "November 11, 2026",
+      "fullName": "Gardy Perard",
+      "imageURL": "https://adplist-bucket.s3.amazonaws.com/media/profile_photos/f9c5d19d74474fa9ad282ab66c8270a0iLvBr.webp",
+      "title": "Founder and Developer"
+    },
+    {
+      "rating": 5,
+      "tags": [
+        "Constructive",
+        "Detail-oriented",
+        "Clear"
+      ],
+      "text": "Ramin answered all my questions thoughtfully and provided practical advice that helped me gain a clearer direction for my learning journey. His guidance gave me a better understanding of how to progress more efficiently and reach my goals faster.",
+      "id": "872680f556fd9d42643346fba15b2dfa-1793894240028",
+      "date": "November 5, 2026",
+      "fullName": "Saba Azadmehr",
+      "imageURL": "https://adplist-bucket.s3.amazonaws.com/media/profile_photos/63b6142648de4f08a0b83865ad09f9c50qWVq.webp",
+      "title": "Currently a student trying to find her path."
+    },
+    {
+      "rating": 4,
+      "tags": [
+        "Positive attitude",
+        "Mindful",
+        "Honest",
+        "Encouraging",
+        "Trustworthy"
+      ],
+      "text": "He had a lot of good experienced about ai and also about migration and real data and real stories.\nAnd he is a very good friend.\nI'm happy fo this meeting.\nThanks a lot",
+      "id": "b7f430b1f67856867c67908559450722-1792010213738",
+      "date": "October 14, 2026",
+      "fullName": "Mohammad Ali",
+      "imageURL": "https://adplist-bucket.s3.us-east-2.amazonaws.com/media/profile_photos/b7f430b1f67856867c67908559450722-1791886443685.webp",
+      "title": "Senior Frontend Engineer"
+    },
+    {
+      "rating": 5,
+      "tags": [
+        "Analytical",
+        "Constructive",
+        "Encouraging",
+        "Professional",
+        "Resourceful"
+      ],
+      "text": "Ramin is very professional and knowledgeable. The session was incredibly insightful, and his ability to break down complex ideas, share practical advice, and offer thoughtful perspectives made the experience truly worthwhile. I especially appreciate his approachable attitude, openness, and willingness to share his expertise to support others' professional growth.",
+      "id": "09be8c9e4e025c9a85e095ae2ce47ec4-1791924905827",
+      "date": "October 13, 2026",
+      "fullName": "Moatasem Elshawadfy",
+      "imageURL": null,
+      "title": "Full Stack Web Developer"
+    },
+    {
+      "rating": 4,
+      "tags": [
+        "Trustworthy",
+        "Approachable",
+        "Insightful",
+        "Honest",
+        "Professional"
+      ],
+      "text": "I had an incredible session with my mentor that truly exceeded my expectations. Their amazing communication and deep subject knowledge made complex topics easy to understand. I left feeling motivated. I highly recommend booking a session if you're looking for guidance.",
+      "id": "0bab82a953007276b6a768c5275170c7-1790367118246",
+      "date": "September 25, 2026",
+      "fullName": "Ali",
+      "imageURL": "https://adplist-bucket.s3.amazonaws.com/media/profile_photos/27387b1bef6f4a8e87af4f4dcbea2d12fnEfV.webp",
+      "title": "Front-end engineer"
+    },
+    {
+      "rating": 5,
+      "tags": [
+        "Analytical",
+        "Positive attitude",
+        "Tactful",
+        "Resourceful"
+      ],
+      "text": "I had an outstanding session with Ramin. He provided amazing guidance on improving my resume and offered invaluable job search tips. Ramin's problem-solving abilities motivated me and helped alleviate my concerns. I highly recommend booking a session with him.",
+      "id": "619becf7b5cee6231e4c8864b8166a1e-1786029713996",
+      "date": "August 6, 2026",
+      "fullName": "Ali Moghimi",
+      "imageURL": "https://adplist-bucket.s3.us-east-2.amazonaws.com/media/profile_photos/619becf7b5cee6231e4c8864b8166a1e-1785916435130.webp",
+      "title": "Software Engineer"
+    },
+    {
+      "rating": 4,
+      "tags": [
+        "Insightful",
+        "Honest",
+        "Clear",
+        "Professional",
+        "Mindful"
+      ],
+      "text": "This mentorship session was incredibly valuable. The mentor provided clear, practical, and well-structured guidance that helped me better understand both the technical concepts and the overall career path. Instead of just answering questions, they explained the reasoning behind every recommendation, which made the advice much more meaningful. Their feedback was constructive, detailed, and tailored to my goals. I left the session with a much clearer roadmap and actionable steps to improve my skil",
+      "id": "c939d55990ac0e023bc93b80b1c6fb24-1785943766055",
+      "date": "August 5, 2026",
+      "fullName": "Hooman Hajimohamadi",
+      "imageURL": "https://adplist-bucket.s3.us-east-2.amazonaws.com/media/profile_photos/c939d55990ac0e023bc93b80b1c6fb24-1784317179727.webp",
+      "title": "Junior Frontend developer"
+    },
+    {
+      "rating": 5,
+      "tags": [
+        "Honest",
+        "Encouraging",
+        "Professional",
+        "Trustworthy"
+      ],
+      "text": "Absolutely wonderful. He gives you practical advice, drawing on his experience, and recommends what's best for you. He clarified a lot of things for me.",
+      "id": "a2a2faf64ff913ab8331a4e6035d10ba-1785426714393",
+      "date": "July 30, 2026",
+      "fullName": "JASSEM",
+      "imageURL": "https://adplist-bucket.s3.amazonaws.com/media/profile_photos/7812a187034c47cab10fe34735e65a71PJnzL.webp",
+      "title": "Computer science student"
+    },
+    {
+      "rating": 5,
+      "tags": [
+        "Insightful",
+        "Honest",
+        "Clear",
+        "Professional",
+        "Analytical"
+      ],
+      "text": "I had a great mentorship session with Ramin. He’s an excellent listener and gave practical, straightforward advice that was very actionable. He shared his experience generously and helped me see my topic from different angles. On top of that, he was fun and engaging to talk with. I left with valuable professional insights that I know will be really useful. Highly recommended!",
+      "id": "b00c2b0ef7dbd8e1ebb3435241721d8b-1784918746043",
+      "date": "July 24, 2026",
+      "fullName": "ali mostaghimi",
+      "imageURL": "https://adplist-bucket.s3.amazonaws.com/media/profile_photos/f51606c2c2924d6d9429c1428d0050244MOdS.webp",
+      "title": "Android developer"
+    },
+    {
+      "rating": 5,
+      "tags": [
+        "Positive attitude",
+        "Insightful",
+        "Professional",
+        "Honest"
+      ],
+      "text": "His amazing communication and deep subject knowledge truly helped me. He provided invaluable motivation that significantly improved my progress. I highly recommend booking a session with him if you're looking for support that exceeds expectations.",
+      "id": "c51a360217e31496a00d501549a7c468-1781191606657",
+      "date": "June 11, 2026",
+      "fullName": "Matin Shamsaei",
+      "imageURL": "https://adplist-bucket.s3.amazonaws.com/media/profile_photos/9ba83d6ab2e04ec6aae56d8a65524294u8QTL.webp",
+      "title": "Senior Frontend Developer"
+    },
+    {
+      "rating": 3,
+      "tags": [
+        "Positive attitude",
+        "Detail-oriented",
+        "Professional",
+        "Encouraging"
+      ],
+      "text": "Nice experience",
+      "id": "19a76066e88e62b82d79a77d1c802b01-1775495995678",
+      "date": "April 6, 2026",
+      "fullName": "Bhumika Balchandani",
+      "imageURL": "https://adplist-bucket.s3.us-east-2.amazonaws.com/media/profile_photos/19a76066e88e62b82d79a77d1c802b01-1771996841621.webp",
+      "title": "Sr. Software developer"
+    },
+    {
+      "rating": 5,
+      "tags": [
+        "Analytical",
+        "Detail-oriented",
+        "Encouraging",
+        "Professional"
+      ],
+      "text": "I had an outstanding session with Ramin, who provided amazing insights into securing IT jobs in Sweden. His deep subject knowledge and excellent problem-solving skills helped clarify the current tech landscape and essential skills needed. Ramin's motivation and exceptional communication made the conversation engaging and productive. I highly recommend booking a session",
+      "id": "64ccea6b651fd1d0f9079d877d79323f-1768412122226",
+      "date": "January 14, 2026",
+      "fullName": "Raiyad Raad",
+      "imageURL": "https://adplist-bucket.s3.amazonaws.com/media/profile_photos/642b4a25169b435b9740b43b8ea2c15e9mlLJ.webp",
+      "title": "Full Stack Developer Intern"
+    },
+    {
+      "rating": 4,
+      "tags": [
+        "Tactful"
+      ],
+      "text": "If you need someone clear, helpful, and professional, I really suggest working with Ramin.",
+      "id": "88986f16aabb1a9aa8d379f68f4ff9e1-1767394588463",
+      "date": "January 2, 2026",
+      "fullName": "bahram basdak",
+      "imageURL": "https://adplist-bucket.s3.us-east-2.amazonaws.com/media/profile_photos/88986f16aabb1a9aa8d379f68f4ff9e1-1767243054001.webp",
+      "title": "Front-end developer"
+    },
+    {
+      "rating": 4,
+      "tags": [
+        "Detail-oriented",
+        "Transparent",
+        "Honest",
+        "Professional",
+        "Positive attitude"
+      ],
+      "text": "I had a mentoring session with Ramin as my mentor during my job application process, and I honestly recommend him.\nRamin handled all my challenges in a very logical way. He explained things clearly and always went straight to the point, which helped me a lot.\nHe provided me with simple, practical guidance without wasting any time, and his support made the entire process much easier for me.\nIf you need someone clear, helpful, and professional, I really suggest working with Ramin.",
+      "id": "3845b0a42e37a4684bb64b39c7fa445d-1764015909582",
+      "date": "November 24, 2025",
+      "fullName": "Parsa Aza7",
+      "imageURL": "https://adplist-bucket.s3.amazonaws.com/media/profile_photos/06fd8ae70c8a47d1bd2d2dff842a29beJr7Ym.webp",
+      "title": "Front-end developer"
+    },
+    {
+      "rating": 3,
+      "tags": [
+        "Transparent"
+      ],
+      "text": "My session with Ramin was highly valuable. He provided clear, actionable guidance and quickly understood my goals. I left the session with practical next steps and greater clarity. I highly recommend him as a mentor.",
+      "id": "ab94c9aecde9b3c382db21fd4f5e2f0a-1763363243223",
+      "date": "November 17, 2025",
+      "fullName": "Mehran Ahmadi",
+      "imageURL": "https://adplist-bucket.s3.amazonaws.com/media/profile_photos/c663a55ef02f4d82a6920a2d67dd18e6wOd50.webp",
+      "title": "Front-End Developer"
+    },
+    {
+      "rating": 3,
+      "tags": [
+        "Positive attitude",
+        "Honest",
+        "Clear"
+      ],
+      "text": "The session I had with Ramin was really helpful — it expanded my perspective on front-end engineering. He also gave me great advice on how to level up my skills and stay up-to-date without feeling overwhelmed.",
+      "id": "278815895e4ba2b729b60314d9a4cde8-1763295473493",
+      "date": "November 16, 2025",
+      "fullName": "bahar dehghani",
+      "imageURL": "https://adplist-bucket.s3.amazonaws.com/media/profile_photos/8567fc9fdc594a84bed1a6545f8723c6NywaF.webp",
+      "title": "Front-end developer"
+    },
+    {
+      "rating": 5,
+      "tags": [
+        "Positive attitude",
+        "Honest",
+        "Professional",
+        "Detail-oriented"
+      ],
+      "text": "I had a meeting with Ramin, and it turned out to be one of the best technical sessions I’ve had in a while. He’s incredibly knowledgeable and explained every topic in detail, even more than I expected. What really stood out was his openness and the way he shared his experience with such honesty and passion. It wasn’t just a meeting; it was a genuine learning experience. Truly outstanding!",
+      "id": "2700a2c1df177b076bc308a97ec47f17-1762792871559",
+      "date": "November 10, 2025",
+      "fullName": "mahdi hosseini",
+      "imageURL": "https://adplist-bucket.s3.amazonaws.com/media/profile_photos/bd8cc69d3b174d288d73a14fbf0f0ac42mrRC.webp",
+      "title": "Front-End Developer"
+    },
+    {
+      "rating": 4,
+      "tags": [
+        "Analytical",
+        "Transparent",
+        "Insightful",
+        "Professional"
+      ],
+      "text": "I’m really grateful for my mentorship session with Reza. I walked away not only with great advice but also with a whole new way of looking at problems — one I didn’t even know existed. Couldn’t recommend him more!",
+      "id": "54cbf54fe0e462886f23403518aac8cd-1762534685797",
+      "date": "November 7, 2025",
+      "fullName": "Amirhessam Pourhossein",
+      "imageURL": "https://adplist-bucket.s3.amazonaws.com/media/profile_photos/f3102521b11647e48a2c40ea15990ad4jQGvM.webp",
+      "title": ".NET Developer"
+    },
+    {
+      "rating": 5,
+      "tags": [
+        "Positive attitude",
+        "Detail-oriented",
+        "Analytical"
+      ],
+      "text": "I had an amazing session with Ramin! He went through my resume in incredible detail, step by step, and even spent more time than our scheduled meeting to make sure everything was clear. He gave me actionable advice on how to improve my resume, what skills I should focus on for my career, and how to strategically approach the job market. His guidance was practical, thorough, and extremely helpful. I feel much more confident moving forward thanks to him. Highly recommended!",
+      "id": "96a1abba5fbb3f33ab46cc0a9f5422db-1760484865744",
+      "date": "October 14, 2025",
+      "fullName": "pouria forghani",
+      "imageURL": "https://adplist-bucket.s3.amazonaws.com/media/profile_photos/f9779739334d47748974ad9effc2e3238HTip.webp",
+      "title": "Backend developer"
+    },
+    {
+      "rating": 4,
+      "tags": [
+        "Positive attitude",
+        "Mindful",
+        "Encouraging",
+        "Honest"
+      ],
+      "text": "I had an outstanding session with Ramin! His amazing communication style made our conversation engaging and insightful. He motivated me to approach my challenges from a fresh perspective. With his extensive subject knowledge and exceptional problem-solving skills, I gained valuable insights that will undoubtedly help me moving forward. My overall experience truly exceeded",
+      "id": "ccbde4c001d9eb86eafb786087788202-1760382587653",
+      "date": "October 13, 2025",
+      "fullName": "Anonymous user",
+      "imageURL": null,
+      "title": ""
+    },
+    {
+      "rating": 4,
+      "tags": [
+        "Professional"
+      ],
+      "text": "He is incredibly knowledgeable about the programming world and current industry practices. Our time together clarified complex technical concepts and provided a clear, actionable roadmap for my professional transition.",
+      "id": "299b2da4f031d7077b1ef0ed5a4637ae-1760120153611",
+      "date": "October 10, 2025",
+      "fullName": "Ehsan H",
+      "imageURL": "https://adplist-bucket.s3.amazonaws.com/media/profile_photos/a6cffe9519a44ac38c38cde123b62c840GVn5.webp",
+      "title": "Accountant"
+    },
+    {
+      "rating": 3,
+      "tags": [
+        "Positive attitude",
+        "Constructive",
+        "Mindful",
+        "Honest",
+        "Professional"
+      ],
+      "text": "Talking to ramin was amazing.\nHe had a very good grasp of the topics that we were talking about and helped me choosing my way.\nI also felt very comfortable with him and he was very clear and precise.",
+      "id": "b521ddda4c58202868680bd09028cf7d-1753557915126",
+      "date": "July 26, 2025",
+      "fullName": "mohammad ahmadi",
+      "imageURL": "https://adplist-bucket.s3.amazonaws.com/media/profile_photos/7fdfd442337b42a78b267524ff43d0eeCrCjp.webp",
+      "title": "DevOps Engineer"
+    },
+    {
+      "rating": 5,
+      "tags": [
+        "Analytical",
+        "Positive attitude",
+        "Constructive",
+        "Transparent",
+        "Trustworthy"
+      ],
+      "text": "I was feeling lost, but the meeting gave me some great insights. He helped improve my resume and portfolio and changed my approach to finding a job. Thanks a lot.",
+      "id": "a288a3f2a4fab2ef6521e21e9b672ae8-1749394211303",
+      "date": "June 8, 2025",
+      "fullName": "Mohammad Reza Aghaei",
+      "imageURL": "https://adplist-bucket.s3.amazonaws.com/media/profile_photos/ebdc8dc2e7434743b87f2b324df0509aaBF5Z.webp",
+      "title": "Front-end developer"
+    },
+    {
+      "rating": 3,
+      "tags": [
+        "Positive attitude",
+        "Constructive",
+        "Mindful",
+        "Approachable",
+        "Transparent"
+      ],
+      "text": "I had a great mock interview with Ramin. He asked thoughtful questions and gave me clear, helpful feedback. His approach was supportive and professional, which really boosted my confidence. Highly recommend him for anyone preparing for interviews.",
+      "id": "98a2c8c1623026a09c07ffaacf1a23ef-1748761705954",
+      "date": "June 1, 2025",
+      "fullName": "shabnam bashokouh",
+      "imageURL": "https://adplist-bucket.s3.amazonaws.com/media/profile_photos/75c8ef8aface4fc08fb54eeaebea5bd40YeBL.webp",
+      "title": "Front-end Developer"
+    },
+    {
+      "rating": 4,
+      "tags": [
+        "Positive attitude",
+        "Tactful",
+        "Detail-oriented",
+        "Mindful",
+        "Constructive"
+      ],
+      "text": "Helped me with discovering a roadmap for tech.",
+      "id": "26ae85db384ad837b26711f34f8becf6-1748273313103",
+      "date": "May 26, 2025",
+      "fullName": "Daniel",
+      "imageURL": "https://adplist-bucket.s3.amazonaws.com/media/profile_photos/9d0a67e65faa400cae1aa0ce06d64b506XItZ.webp",
+      "title": "Student"
+    },
+    {
+      "rating": 4,
+      "tags": [
+        "Positive attitude",
+        "Insightful",
+        "Honest",
+        "Professional",
+        "Encouraging"
+      ],
+      "text": "I recommend Ramin to everyone who seeks guidance on their career.",
+      "id": "3f98fe727e04adfbee145b66aecf6a3e-1740757468654",
+      "date": "February 28, 2025",
+      "fullName": "Arash Golrokhian",
+      "imageURL": "https://adplist-bucket.s3.amazonaws.com/media/profile_photos/0fdc3f1d282c46728850d5de190277beC4NUp.webp",
+      "title": "Fullstack developer"
+    },
+    {
+      "rating": 5,
+      "tags": [
+        "Analytical",
+        "Constructive",
+        "Approachable",
+        "Insightful",
+        "Encouraging"
+      ],
+      "text": "Ramin gave me lots of practical advice regarding to career improvement, applying for positions and fixing my cv. He also explained me the current job market and trend based on his experience.",
+      "id": "dbc8ec7edbf41cdb03cbe589b0a6f94d-1738942901023",
+      "date": "February 7, 2025",
+      "fullName": "Peifang(Isabell)  Luo",
+      "imageURL": "https://adplist-bucket.s3.amazonaws.com/media/profile_photos/d03936e6991f43168c6d193132e89201G48KP.webp",
+      "title": "FE developer"
+    },
+    {
+      "rating": 4,
+      "tags": [
+        "Positive attitude",
+        "Honest"
+      ],
+      "text": "Ramin is great guy, who I needed to talk.\nHe helped me to fix my resume problem and give me some advice about hiring process.\nThanks again",
+      "id": "d2beaf683945514042f8ce79d5803f81-1738002006994",
+      "date": "January 27, 2025",
+      "fullName": "Pooyan Azadparvar",
+      "imageURL": "https://adplist-bucket.s3.amazonaws.com/media/profile_photos/6121a9650f8f45c9ad256c48a57e12bfT04aK.webp",
+      "title": "Devops engineer"
+    },
+    {
+      "rating": 5,
+      "tags": [
+        "Constructive",
+        "Trustworthy",
+        "Clear",
+        "Professional",
+        "Analytical"
+      ],
+      "text": "Ramin is very patient and professional, he carefully reviewed my resume and provided many practical suggestions for improvement.",
+      "id": "1b7c9684c687123edfd39ce5d10d2956-1736626878684",
+      "date": "January 11, 2025",
+      "fullName": "Chase J",
+      "imageURL": null,
+      "title": "Student"
+    },
+    {
+      "rating": 5,
+      "tags": [
+        "Professional"
+      ],
+      "text": "He is truly honest, incredibly motivating, and highly professional. He thoroughly answered all of my questions and provided valuable insights and guidance.",
+      "id": "4fb0f140ade3690fccddb8d8e0235ebc-1734865990104",
+      "date": "December 22, 2024",
+      "fullName": "Alireza Mortazaei",
+      "imageURL": "https://adplist-bucket.s3.amazonaws.com/media/profile_photos/dfa0f7eb0fd34e7a9d720b6176a58983kDwgR.webp",
+      "title": "Computer engineering student"
+    }
+  ],
+  "topTags": [
+    "Professional",
+    "Positive attitude",
+    "Honest",
+    "Encouraging",
+    "Analytical"
+  ],
+  "reviewsCount": 31,
+  "averageRating": 4.258064516129032
+}

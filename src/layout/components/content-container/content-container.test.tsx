@@ -2,10 +2,6 @@ import { render, screen } from '@testing-library/react';
 
 import { ContentContainer } from './index';
 
-jest.mock('@/shared/helpers', () => ({
-  animator: ({ name }: { name: string }) => `animator-${name}`
-}));
-
 describe('<ContentContainer />', () => {
   it('renders children inside a <main> landmark', () => {
     render(
@@ -18,7 +14,7 @@ describe('<ContentContainer />', () => {
     expect(screen.getByTestId('child')).toBeInTheDocument();
   });
 
-  it('applies the default fadeIn animator class to the inner wrapper', () => {
+  it('shows its content on the first paint instead of fading it in', () => {
     const { container } = render(
       <ContentContainer>
         <span />
@@ -26,18 +22,7 @@ describe('<ContentContainer />', () => {
     );
 
     const inner = container.querySelector('main > div');
-    expect(inner?.className).toContain('animator-fadeIn');
-  });
-
-  it('respects a custom animationName prop', () => {
-    const { container } = render(
-      <ContentContainer animationName="zoomIn">
-        <span />
-      </ContentContainer>
-    );
-
-    const inner = container.querySelector('main > div');
-    expect(inner?.className).toContain('animator-zoomIn');
+    expect(inner?.className).not.toContain('animate__');
   });
 
   it('forwards className to the inner wrapper', () => {

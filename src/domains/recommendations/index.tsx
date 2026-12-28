@@ -7,17 +7,23 @@ import {
   RECOMMENDATION_PAGE_DATA,
   type RecommendationItem
 } from '@/data';
+import { MENTORSHIP } from '@/data/mentorship-snapshot';
 import { ContentContainer } from '@/layout/components';
 import { PageHeader } from '@/shared/components';
 import { ROUTES } from '@/shared/constants';
 import { animator } from '@/shared/helpers';
 
-import { RecommendationCard, RecommendationsFooter } from './components';
+import {
+  MentorshipSection,
+  RecommendationCard,
+  RecommendationsFooter,
+  RecommendationsNav
+} from './components';
 
 export const metadata: Metadata = {
   title: 'Recommendations',
   description:
-    'What colleagues and managers say about working with Ramin Rezaei, senior software engineer.',
+    'What colleagues, managers, and mentees say about working with Ramin Rezaei, senior software engineer and mentor.',
   alternates: { canonical: ROUTES.RECOMMENDATIONS }
 };
 
@@ -30,11 +36,21 @@ export function RecommendationsPage() {
         description={RECOMMENDATION_PAGE_DATA.description}
       />
 
-      <div className="mt-10 flex flex-col gap-6 overflow-hidden">
+      <RecommendationsNav
+        recommendationsCount={RECOMMENDATIONS.length}
+        mentorshipReviewsCount={MENTORSHIP.reviewsCount}
+      />
+
+      <div
+        id={RECOMMENDATION_PAGE_DATA.colleaguesSectionId}
+        className="mt-10 flex flex-col gap-6 overflow-hidden scroll-mt-[100px]"
+      >
         {RECOMMENDATIONS.map((item: RecommendationItem) => (
           <RecommendationCard key={item.id} data={item} />
         ))}
       </div>
+
+      <MentorshipSection mentorship={MENTORSHIP} />
 
       <div
         className={clsx(

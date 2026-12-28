@@ -103,7 +103,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${textFont.variable} ${titleFont.variable} dark`}>
       <head>
-        <link rel="preload" as="image" href="/images/background.webp" type="image/webp" />
         <link
           rel="alternate"
           href="/feed.xml"

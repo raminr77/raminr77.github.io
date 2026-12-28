@@ -3,7 +3,6 @@ import { clsx } from 'clsx';
 import { PostTags } from '@/domains/posts/components/post-tags';
 import { TrackedLink } from '@/shared/components';
 import { GTM_EVENTS } from '@/shared/constants';
-import { animator } from '@/shared/helpers';
 import { generatePostUrl } from '@/shared/helpers/posts/utils';
 import type { PostMetadata } from '@/shared/types/post';
 
@@ -15,15 +14,9 @@ const DESCRIPTION_LIMIT = 210;
 
 interface PostCardProps {
   data: PostMetadata;
-  animationDelay?: number;
-  disabledAnimation?: boolean;
 }
 
-export function PostCard({
-  data,
-  animationDelay = 0,
-  disabledAnimation = false
-}: PostCardProps) {
+export function PostCard({ data }: PostCardProps) {
   const { id, title, description, tags, date, isActive, category } = data;
 
   if (!isActive) return null;
@@ -38,10 +31,8 @@ export function PostCard({
     <div
       className={clsx(
         'group flex flex-col bg-transparent p-4 shadow backdrop-blur-sm duration-500 hover:bg-slate-300/10 justify-between border border-slate-300/40 overflow-hidden',
-        !disabledAnimation && animator({ name: 'fadeIn' }),
         styles['post-card']
       )}
-      style={{ animationDelay: `${animationDelay}s` }}
     >
       <div className="flex flex-col gap-2 z-10">
         <TrackedLink

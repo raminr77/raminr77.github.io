@@ -10,7 +10,6 @@ import { animator } from '@/shared/helpers';
 import { getPageCanonical, resolvePage } from '@/shared/helpers/pagination';
 import { getPosts } from '@/shared/helpers/posts/get-posts';
 import { type RawSearchParams, firstSearchParam } from '@/shared/helpers/search-params';
-import { getStaggerDelay } from '@/shared/helpers/stagger-delay';
 import type { PostFilters, PostMetadata } from '@/shared/types/post';
 
 import { EmptyPostBlock, PostCard, PostsCategoryFilter, PostsSearch } from './components';
@@ -67,7 +66,7 @@ export async function PostListPage({ searchParams }: PostListPageProps) {
   if (filters?.tag) paginationParams.tag = filters.tag;
 
   return (
-    <ContentContainer animationName="fadeIn" className="relative">
+    <ContentContainer className="relative">
       <PageHeader
         className="mb-4 w-11/12 max-w-screen-lg"
         title={`${PERSONAL_DATA.firstName}'s Post`}
@@ -86,8 +85,8 @@ export async function PostListPage({ searchParams }: PostListPageProps) {
       {posts.length === 0 && <EmptyPostBlock hasFilter={!!filters} />}
 
       <div className="mt-4 overflow-hidden grid grid-cols-3 max-md:grid-cols-1 max-lg:grid-cols-2 gap-2 z-0">
-        {posts.map((post: PostMetadata, index: number) => (
-          <PostCard key={post.id} data={post} animationDelay={getStaggerDelay(index)} />
+        {posts.map((post: PostMetadata) => (
+          <PostCard key={post.id} data={post} />
         ))}
       </div>
 

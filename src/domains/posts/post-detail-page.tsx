@@ -126,7 +126,7 @@ export async function PostDetailPage({ params }: Props) {
   ].slice(0, 3);
 
   return (
-    <ContentContainer animationName="fadeIn">
+    <ContentContainer>
       <Script
         id={`blog-post-${post.id}-jsonld`}
         type="application/ld+json"
@@ -195,7 +195,7 @@ export async function PostDetailPage({ params }: Props) {
       {recommendedPosts.length > 0 ? (
         <div className="grid grid-cols-3 gap-4 max-md:grid-cols-1">
           {recommendedPosts.map((post: PostMetadata) => (
-            <PostCard key={post.id} data={post} disabledAnimation />
+            <PostCard key={post.id} data={post} />
           ))}
         </div>
       ) : null}
