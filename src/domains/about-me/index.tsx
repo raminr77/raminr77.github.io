@@ -1,5 +1,7 @@
 'use client';
 
+import { Fragment, type ReactNode } from 'react';
+
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 
@@ -61,7 +63,12 @@ const ABOUT_ME_COMPONENTS = {
   )
 } as const;
 
-export function AboutMePage() {
+interface AboutMePageProps {
+  // Rendered on the server and passed in, so the reviews never reach the client bundle.
+  mentorshipBox?: ReactNode;
+}
+
+export function AboutMePage({ mentorshipBox = null }: AboutMePageProps) {
   const { resumeText } = GENERAL_SITE_DATA.aboutMe;
   return (
     <ContentContainer className="text-center">
@@ -69,12 +76,9 @@ export function AboutMePage() {
         <Image
           width={384}
           height={480}
-          loading="lazy"
+          loading="eager"
           fetchPriority="high"
-          className={clsx(
-            'pointer-events-none z-20 w-4/5 max-w-96',
-            animator({ name: 'fadeIn', speed: 'slow' })
-          )}
+          className="pointer-events-none z-20 w-4/5 max-w-96"
           draggable={false}
           src={ABOUT_ME_DATA.heroURL}
           alt={PERSONAL_DATA.fullName}
@@ -92,14 +96,11 @@ export function AboutMePage() {
         speed={150}
         parentClassName={clsx(
           'w-full text-left text-4xl font-extrabold font-title',
-          animator({ name: 'fadeInUp', delay: '1s' })
+          animator({ name: 'fadeInUp' })
         )}
         text={`About ${PERSONAL_DATA.firstName}`}
       />
-      <p
-        className={clsx('mt-1 text-left text-xl', animator({ name: 'fadeInUp' }))}
-        style={{ animationDelay: '1.3s' }}
-      >
+      <p className={clsx('mt-1 text-left text-xl', animator({ name: 'fadeInUp' }))}>
         {`${PERSONAL_DATA.fullName} | ${PERSONAL_DATA.title}`}
       </p>
       <div
@@ -108,11 +109,13 @@ export function AboutMePage() {
           animator({ name: 'fadeIn' }),
           styles['about-me']
         )}
-        style={{ animationDelay: '1.5s' }}
       >
         {ABOUT_ME_DATA.content.map((item: AboutMeContentItem, index: number) => {
           if (item.type === ABOUT_ME_CONTENT_TYPE.component) {
-            return ABOUT_ME_COMPONENTS[item.name] ?? null;
+            if (item.name === ABOUT_ME_COMPONENT_NAMES.mentorship) {
+              return <Fragment key={item.name}>{mentorshipBox}</Fragment>;
+            }
+            return ABOUT_ME_COMPONENTS[item.name];
           }
           return renderContent(index, item);
         })}

@@ -9,6 +9,8 @@
   --code-block-background: rgb(40, 44, 52);
   --bar-height: 1px;
   --bar-color: #ff8f00;
+  // animate.css defaults to 1s, which makes every page change feel slow.
+  --animate-duration: 0.3s;
 }
 
 .light {

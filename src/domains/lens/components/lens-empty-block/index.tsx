@@ -9,7 +9,7 @@ export function LensEmptyBlock() {
     <div
       className={clsx(
         'flex items-center flex-col gap-2 justify-center w-full mt-4 min-h-[400px]',
-        animator({ name: 'fadeIn', delay: '1s' })
+        animator({ name: 'fadeIn' })
       )}
     >
       <p className="text-center text-xl font-bold font-title">{emptyState.title}</p>

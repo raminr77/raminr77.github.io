@@ -30,6 +30,7 @@ export const GTM_EVENTS = {
     event: 'check-recommendation-clicked',
     value
   }),
+  CHECK_MENTORSHIP: (value: string) => ({ event: 'check-mentorship-clicked', value }),
   LENS_CARD: (value: string) => ({ event: 'lens-card-clicked', value }),
   LENS_NAVIGATION: (value: 'previous' | 'next') => ({
     event: 'lens-navigation-clicked',

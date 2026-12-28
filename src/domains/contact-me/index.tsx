@@ -12,6 +12,7 @@ import { ContentContainer } from '@/layout/components';
 import { PageHeader } from '@/shared/components';
 import { ENV, GTM_EVENTS } from '@/shared/constants';
 import { animator } from '@/shared/helpers';
+import { getStaggerDelay } from '@/shared/helpers/stagger-delay';
 
 import { ContactForm } from './components';
 
@@ -65,7 +66,7 @@ export function ContactMePage() {
             <div
               key={title}
               className={clsx('flex items-center gap-2', animator({ name: 'fadeIn' }))}
-              style={{ animationDelay: `${(index + 1) * 0.3}s` }}
+              style={{ animationDelay: `${getStaggerDelay(index)}s` }}
             >
               <span>{title}:</span>
               <Link

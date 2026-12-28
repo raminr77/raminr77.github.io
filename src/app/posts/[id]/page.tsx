@@ -1,5 +1,12 @@
-import { PostDetailPage, generatePostDetailMetadata } from '@/domains/posts';
+import {
+  PostDetailPage,
+  generatePostDetailMetadata,
+  generatePostStaticParams
+} from '@/domains/posts';
 
-export { generatePostDetailMetadata as generateMetadata };
+export {
+  generatePostDetailMetadata as generateMetadata,
+  generatePostStaticParams as generateStaticParams
+};
 
 export default PostDetailPage;

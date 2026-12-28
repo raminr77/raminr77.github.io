@@ -13,6 +13,8 @@ export interface RecommendationItem {
 
 export const RECOMMENDATION_PAGE_DATA = {
   title: 'Recommendations',
+  colleaguesSectionId: 'colleagues',
+  colleaguesLabel: 'Colleagues',
   description:
     'I’ve been lucky to work with many great people during my career.<br /> Here are a few nice things my colleagues and managers have said about me.<br /> You can find more on my LinkedIn profile.',
   aboutMeDescription:

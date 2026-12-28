@@ -4,5 +4,6 @@ export {
 } from './post-list-page';
 export {
   PostDetailPage,
+  generateStaticParams as generatePostStaticParams,
   generateMetadata as generatePostDetailMetadata
 } from './post-detail-page';

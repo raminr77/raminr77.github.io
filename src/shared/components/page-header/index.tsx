@@ -31,7 +31,7 @@ export function PageHeader({
         <p
           className={clsx(
             'mt-2 select-none text-center font-title',
-            animator({ name: 'fadeIn', delay: '1s' }),
+            animator({ name: 'fadeIn' }),
             descriptionClassName
           )}
           dangerouslySetInnerHTML={{ __html: description }}

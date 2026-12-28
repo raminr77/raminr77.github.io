@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 
 import { PERSONAL_DATA } from '@/data';
+import { MENTORSHIP } from '@/data/mentorship-snapshot';
 import { AboutMePage } from '@/domains/about-me';
+import { MentorshipBox } from '@/domains/about-me/components/mentorship-box';
 import { ROUTES } from '@/shared/constants';
 
 export const metadata: Metadata = {
@@ -13,4 +15,6 @@ export const metadata: Metadata = {
   alternates: { canonical: ROUTES.ABOUT_ME }
 };
 
-export default AboutMePage;
+export default function Page() {
+  return <AboutMePage mentorshipBox={<MentorshipBox mentorship={MENTORSHIP} />} />;
+}

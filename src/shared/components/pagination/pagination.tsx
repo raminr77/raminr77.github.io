@@ -75,6 +75,7 @@ function PageLink({
   return (
     <Link
       href={href}
+      prefetch={!disabled}
       onClick={onClick}
       aria-label={ariaLabel}
       aria-disabled={disabled}

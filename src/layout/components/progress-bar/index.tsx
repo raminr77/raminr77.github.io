@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-import { usePathname } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 
 import { clsx } from 'clsx';
 
@@ -32,6 +32,7 @@ export function ProgressBar({
   nearCompleteTarget = 0.9
 }: ProgressBarProps) {
   const pathname = usePathname();
+  const query = useSearchParams().toString();
   const [isVisible, setIsVisible] = useState(false);
 
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -185,7 +186,7 @@ export function ProgressBar({
       cancelRAF();
       clearTimers();
     };
-  }, [pathname, completeEaseRate, finishDelay]);
+  }, [pathname, query, completeEaseRate, finishDelay]);
 
   return (
     <div

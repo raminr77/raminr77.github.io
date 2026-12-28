@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { ToastContainer } from 'react-toastify';
 
 import type { Metadata } from 'next';
@@ -102,7 +103,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${textFont.variable} ${titleFont.variable} dark`}>
       <head>
-        <link rel="preload" as="image" href="/images/background.webp" type="image/webp" />
         <link
           rel="alternate"
           href="/feed.xml"
@@ -145,7 +145,10 @@ export default function RootLayout({
           />
         )}
 
-        <ProgressBar />
+        {/* useSearchParams needs a boundary, otherwise static pages fail to prerender */}
+        <Suspense fallback={null}>
+          <ProgressBar />
+        </Suspense>
 
         <Image
           alt=""

@@ -19,6 +19,11 @@ const DUPLICATE_HOSTS: ReadonlyArray<string> = [
   'www.ramiin.se'
 ];
 
+const ADPLIST_IMAGE_HOSTS: ReadonlyArray<string> = [
+  'adplist-bucket.s3.amazonaws.com',
+  'adplist-bucket.s3.us-east-2.amazonaws.com'
+];
+
 const config: NextConfig = {
   reactStrictMode: true,
   reactCompiler: true,
@@ -34,6 +39,12 @@ const config: NextConfig = {
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     minimumCacheTTL: 31536000, // 1 year
+    // Profile photos of ADPList mentees
+    remotePatterns: ADPLIST_IMAGE_HOSTS.map((hostname) => ({
+      hostname,
+      protocol: 'https' as const,
+      pathname: '/media/profile_photos/**'
+    })),
     // SVGs in this project are imported as React components via @svgr/webpack;
     // no SVGs flow through next/image, so the SVG bypass is locked off.
     dangerouslyAllowSVG: false

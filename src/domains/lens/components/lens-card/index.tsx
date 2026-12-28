@@ -5,12 +5,10 @@ import { useState } from 'react';
 import Image from 'next/image';
 
 import { sendGTMEvent } from '@next/third-parties/google';
-import { clsx } from 'clsx';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 
 import type { LensItem } from '@/data';
 import { GTM_EVENTS } from '@/shared/constants';
-import { animator } from '@/shared/helpers';
 import { useIsClient } from '@/shared/hooks';
 
 import { getLensLayoutId } from '../../constants';
@@ -18,15 +16,10 @@ import { LensGalleryModal } from '../lens-gallery-modal';
 
 interface LensCardProps {
   data: LensItem;
-  animationDelay?: number;
-  disabledAnimation?: boolean;
+  isPriority?: boolean;
 }
 
-export function LensCard({
-  data,
-  animationDelay = 1,
-  disabledAnimation = false
-}: LensCardProps) {
+export function LensCard({ data, isPriority = false }: LensCardProps) {
   const isClient = useIsClient();
   const [isOpen, setIsOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
@@ -49,12 +42,8 @@ export function LensCard({
         onClick={handleOpen}
         data-testid="lens-card"
         aria-label={`Open lens: ${data.title}`}
-        style={{ animationDelay: `${animationDelay}s` }}
         onKeyDown={({ key }) => key === 'Enter' && handleOpen()}
-        className={clsx(
-          'cursor-pointer group relative aspect-square bg-transparent shadow backdrop-blur-sm duration-500 hover:bg-slate-300/10 border border-slate-300/40 overflow-hidden outline-none',
-          !disabledAnimation && animator({ name: 'fadeIn' })
-        )}
+        className="cursor-pointer group relative aspect-square bg-transparent shadow backdrop-blur-sm duration-500 hover:bg-slate-300/10 border border-slate-300/40 overflow-hidden outline-none"
       >
         <motion.div layoutId={layoutId} className="absolute inset-0">
           <Image
@@ -62,9 +51,10 @@ export function LensCard({
             quality={75}
             src={data.cover}
             draggable={false}
-            fetchPriority="high"
+            loading={isPriority ? 'eager' : 'lazy'}
+            fetchPriority={isPriority ? 'high' : 'auto'}
             alt={data.alt || data.title}
-            sizes="(max-width: 768px) 100vw, 50vw"
+            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 340px"
             className="object-cover group-hover:scale-105 duration-300 transition-transform opacity-60 dark:opacity-70 group-hover:opacity-100"
           />
         </motion.div>
