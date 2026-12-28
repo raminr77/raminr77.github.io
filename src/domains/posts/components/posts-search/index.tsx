@@ -9,8 +9,9 @@ import { clsx } from 'clsx';
 
 import { GENERAL_SITE_DATA } from '@/data';
 import { Icons, TextInput } from '@/shared/components';
-import { GTM_EVENTS, ROUTES } from '@/shared/constants';
+import { GTM_EVENTS } from '@/shared/constants';
 import { animator } from '@/shared/helpers';
+import { generatePostUrl } from '@/shared/helpers/posts/utils';
 import { useDebounce } from '@/shared/hooks/use-debounce';
 import { searchPosts } from '@/shared/services';
 import type { PostMetadata } from '@/shared/types/post';
@@ -130,7 +131,7 @@ export function PostsSearch() {
           )}
 
           {posts.map((post: PostMetadata) => {
-            const postDetailUrl = `${ROUTES.POSTS}${post.id}?slug=${post.slug}`;
+            const postDetailUrl = generatePostUrl(post.id);
             return (
               <li
                 key={post.id}

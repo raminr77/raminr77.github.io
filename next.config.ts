@@ -7,6 +7,18 @@ const withBundleAnalyzer = require('@next/bundle-analyzer')({
   enabled: process.env.ANALYZE === 'true'
 });
 
+const SITE_URL = 'https://raminrezaei.se';
+
+// These domains serve the same deployment. Without a redirect Google indexes each one
+// as a separate copy of the site and splits its ranking between them.
+const DUPLICATE_HOSTS: ReadonlyArray<string> = [
+  'www.raminrezaei.se',
+  'raminrezaei.ir',
+  'www.raminrezaei.ir',
+  'ramiin.se',
+  'www.ramiin.se'
+];
+
 const config: NextConfig = {
   reactStrictMode: true,
   reactCompiler: true,
@@ -132,6 +144,14 @@ const config: NextConfig = {
 
   async redirects() {
     return [
+      ...DUPLICATE_HOSTS.map((host) => ({
+        permanent: true,
+        source: '/:path*',
+        destination: `${SITE_URL}/:path*`,
+        has: [{ type: 'host' as const, value: host.replaceAll('.', '\\.') }]
+      })),
+      { permanent: true, source: '/about', destination: '/about-me' },
+      { permanent: true, source: '/contact', destination: '/contact-me' },
       { permanent: true, source: '/skills', destination: '/journey' },
       { permanent: true, source: '/experiences', destination: '/journey' },
       { permanent: true, source: '/educations', destination: '/journey' },

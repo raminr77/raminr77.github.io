@@ -9,12 +9,16 @@ import {
 } from '@/data';
 import { ContentContainer } from '@/layout/components';
 import { PageHeader } from '@/shared/components';
+import { ROUTES } from '@/shared/constants';
 import { animator } from '@/shared/helpers';
 
 import { RecommendationCard, RecommendationsFooter } from './components';
 
 export const metadata: Metadata = {
-  title: 'Recommendations'
+  title: 'Recommendations',
+  description:
+    'What colleagues and managers say about working with Ramin Rezaei, senior software engineer.',
+  alternates: { canonical: ROUTES.RECOMMENDATIONS }
 };
 
 export function RecommendationsPage() {

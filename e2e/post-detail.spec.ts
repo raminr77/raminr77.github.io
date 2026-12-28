@@ -60,16 +60,16 @@ test('clicking share button copies the post link to clipboard', async ({ page })
   await goToFirstPost(page);
 
   const url = page.url();
-  // Extract post id from URL like /posts/7?slug=...
+  // Extract post id from a URL like /posts/7
   const match = url.match(/\/posts\/(\d+)/);
   expect(match).not.toBeNull();
   const postId = match![1];
 
   await page.getByRole('button', { name: 'Share post' }).click();
 
-  // Share link is constructed as origin/posts/<id>/
+  // Share link is constructed as origin/posts/<id>
   const clipboardText = await page.evaluate(() => navigator.clipboard.readText());
-  expect(clipboardText).toContain(`/posts/${postId}/`);
+  expect(clipboardText).toMatch(new RegExp(`/posts/${postId}$`));
 });
 
 test('post category link navigates to filtered posts list', async ({ page }) => {

@@ -5,6 +5,7 @@ import { sendGTMEvent } from '@next/third-parties/google';
 import { Icons } from '@/shared/components';
 import { GTM_EVENTS } from '@/shared/constants';
 import { notify } from '@/shared/helpers';
+import { generatePostUrl } from '@/shared/helpers/posts/utils';
 
 const COPY_SUCCESS_MESSAGE = 'Share link copied to clipboard!';
 const COPY_ERROR_MESSAGE = 'Failed to copy share link.';
@@ -27,7 +28,7 @@ interface PostShareProps {
 
 export function PostShare({ postId }: PostShareProps) {
   const handleCopyShareLink = async () => {
-    const shareLink = `${window.location.origin}/posts/${postId}/`;
+    const shareLink = `${window.location.origin}${generatePostUrl(postId)}`;
     sendGTMEvent(GTM_EVENTS.POST_CARD(`Shared: ${postId}`));
 
     const ok = await copyToClipboard(shareLink);

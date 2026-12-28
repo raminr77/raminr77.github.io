@@ -14,7 +14,8 @@ test('unknown routes show not-found page', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Return Home' })).toBeVisible();
 });
 
-test('invalid post id redirects to posts list', async ({ page }) => {
-  await page.goto('/posts/999999');
-  await expect(page).toHaveURL(/\/posts\/?$/);
+test('invalid post id returns a 404', async ({ page }) => {
+  const response = await page.goto('/posts/999999');
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole('link', { name: 'Return Home' })).toBeVisible();
 });

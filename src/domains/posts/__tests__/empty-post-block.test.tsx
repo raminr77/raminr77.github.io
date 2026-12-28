@@ -7,7 +7,7 @@ jest.mock('@next/third-parties/google', () => ({
 }));
 
 jest.mock('@/shared/constants', () => ({
-  ROUTES: { POSTS: '/posts/' },
+  ROUTES: { POSTS: '/posts' },
   GTM_EVENTS: { CLEAR_FILTERS: 'clear_filters' }
 }));
 

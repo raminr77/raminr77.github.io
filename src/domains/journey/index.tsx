@@ -2,11 +2,15 @@ import type { Metadata } from 'next';
 
 import { JOURNEY_DATA, type JourneyItem } from '@/data';
 import { PageHeader } from '@/shared/components';
+import { ROUTES } from '@/shared/constants';
 
 import { JourneyCard, JourneyScroller } from './components';
 
 export const metadata: Metadata = {
-  title: 'Journey'
+  title: 'Journey',
+  description:
+    'The career path of Ramin Rezaei, from freelancing in Iran to Digikala, Boozt, and Sinch in Sweden, with education and milestones along the way.',
+  alternates: { canonical: ROUTES.JOURNEY }
 };
 
 // Reverse so the most recent item (highest id) appears first

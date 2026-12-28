@@ -36,7 +36,7 @@ jest.mock('@/shared/services', () => ({
 }));
 
 jest.mock('@/shared/constants', () => ({
-  ROUTES: { POSTS: '/posts/' },
+  ROUTES: { POSTS: '/posts' },
   GTM_EVENTS: {
     CLOSE_SEARCH_MODAL: 'close_search',
     SUBMIT_POST_SEARCH: (v: string) => v

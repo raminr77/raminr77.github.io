@@ -1,5 +1,5 @@
-import { ProjectsPage, metadata } from '@/domains/projects';
+import { ProjectsPage, generateMetadata } from '@/domains/projects';
 
-export { metadata };
+export { generateMetadata };
 
 export default ProjectsPage;

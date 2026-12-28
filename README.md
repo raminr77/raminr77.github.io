@@ -81,7 +81,7 @@ Security policy lives in [`SECURITY.md`](./SECURITY.md). Report vulnerabilities 
 ## Links
 
 - Live: [raminrezaei.se](https://raminrezaei.se)
-- Mirrors: [raminrezaei.ir](https://raminrezaei.ir), [ramiiin.ir](https://ramiiin.ir), [ramiin.se](https://ramiin.se)
+- Redirects here: [raminrezaei.ir](https://raminrezaei.ir), [ramiin.se](https://ramiin.se)
 - Documentation: [`./docs/README.md`](./docs/README.md)
 
 ![Preview](https://github.com/raminr77/raminr77.github.io/blob/master/Preview.png?raw=true)

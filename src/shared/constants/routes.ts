@@ -1,12 +1,12 @@
 export const ROUTES = {
   HOME: '/',
-  LENS: '/lens/',
-  POSTS: '/posts/',
-  JOURNEY: '/journey/',
-  PROJECTS: '/projects/',
-  ABOUT_ME: '/about-me/',
-  CONTACT_ME: '/contact-me/',
-  RECOMMENDATIONS: '/recommendations/'
+  LENS: '/lens',
+  POSTS: '/posts',
+  JOURNEY: '/journey',
+  PROJECTS: '/projects',
+  ABOUT_ME: '/about-me',
+  CONTACT_ME: '/contact-me',
+  RECOMMENDATIONS: '/recommendations'
 } as const;
 
 export const MENU_ITEM_ROUTES = [

@@ -6,7 +6,7 @@ date: 2025-04-10
 category: Frontend
 slug: understanding-list-virtualization-in-react
 title: Understanding List Virtualization in React
-description: List virtualization in React is a technique to boost performance when rendering large datasets, by only displaying items visible in the viewport instead of the entire list. This post explains how it works and provides a step-by-step guide to implement it using react-window.
+description: List virtualization in React renders only the rows visible in the viewport. See how it works, which library to pick, and how to build a simple version yourself.
 tags:
   - React
   - Optimization

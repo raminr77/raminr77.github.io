@@ -120,6 +120,8 @@ Sets security and CORS headers in one place.
 
 | Old URL                | New URL                                   |
 | ---------------------- | ----------------------------------------- |
+| `/about`               | `/about-me`                               |
+| `/contact`             | `/contact-me`                             |
 | `/skills`              | `/journey`                                |
 | `/experiences`         | `/journey`                                |
 | `/educations`          | `/journey`                                |
@@ -127,7 +129,9 @@ Sets security and CORS headers in one place.
 | `/random-sex-position` | `https://ramiiin.ir/random-sex-position/` |
 | `/csv-row-printer`     | `https://ramiiin.ir/csv-row-printer/`     |
 
-All are `permanent: true` (HTTP 301).
+All are `permanent: true` (HTTP 308).
+
+Requests to `www.raminrezaei.se`, `raminrezaei.ir`, `ramiin.se`, and their `www` variants redirect to the same path on `https://raminrezaei.se`. They serve the same deployment, and Google was indexing them as copies.
 
 ### Sentry wrapping
 

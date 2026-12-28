@@ -1,5 +1,5 @@
-import { PostListPage, metadata } from '@/domains/posts';
+import { PostListPage, generatePostListMetadata } from '@/domains/posts';
 
-export { metadata };
+export { generatePostListMetadata as generateMetadata };
 
 export default PostListPage;

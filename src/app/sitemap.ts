@@ -3,6 +3,7 @@ import type { MetadataRoute } from 'next';
 import { PERSONAL_DATA } from '@/data';
 import { ROUTES } from '@/shared/constants';
 import { getPosts } from '@/shared/helpers/posts/get-posts';
+import { generatePostUrl } from '@/shared/helpers/posts/utils';
 
 const SITE_URL = PERSONAL_DATA.url.replace(/\/$/, '');
 
@@ -27,18 +28,19 @@ const STATIC_ROUTES: StaticRoute[] = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  const posts = getPosts().data;
 
+  // No `lastModified` here: the build date changes on every deploy, and search engines
+  // stop trusting the field once it stops matching real content changes.
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
     url: `${SITE_URL}${route.path}`,
-    lastModified: now,
     changeFrequency: route.changeFrequency,
     priority: route.priority
   }));
 
-  const postEntries: MetadataRoute.Sitemap = getPosts().data.map((post) => ({
-    url: `${SITE_URL}/posts/${post.id}/`,
-    lastModified: post.date ? new Date(post.date) : now,
+  const postEntries: MetadataRoute.Sitemap = posts.map((post) => ({
+    url: `${SITE_URL}${generatePostUrl(post.id)}`,
+    lastModified: new Date(post.date),
     changeFrequency: 'yearly',
     priority: 0.8
   }));
