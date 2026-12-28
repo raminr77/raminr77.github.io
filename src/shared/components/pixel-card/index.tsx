@@ -53,12 +53,7 @@ export function PixelCard({
             {title}
           </h3>
           {description && (
-            <p
-              className={clsx(
-                'text-lg leading-6',
-                animator({ name: 'fadeInUp', delay: '1s' })
-              )}
-            >
+            <p className={clsx('text-lg leading-6', animator({ name: 'fadeInUp' }))}>
               {description}
             </p>
           )}

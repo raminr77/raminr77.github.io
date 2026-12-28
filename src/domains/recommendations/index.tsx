@@ -39,7 +39,7 @@ export function RecommendationsPage() {
       <div
         className={clsx(
           'mt-10 flex flex-col items-center justify-center gap-3 pt-4',
-          animator({ name: 'fadeInUp', delay: '1s' })
+          animator({ name: 'fadeInUp' })
         )}
       >
         <RecommendationsFooter />

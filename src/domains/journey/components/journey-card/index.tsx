@@ -6,6 +6,7 @@ import type { JourneyItem } from '@/data/journey';
 import { Icons, PixelCanvas, TrackedAnchor } from '@/shared/components';
 import { GTM_EVENTS } from '@/shared/constants';
 import { animator } from '@/shared/helpers';
+import { getStaggerDelay } from '@/shared/helpers/stagger-delay';
 
 import styles from './journey-card.module.scss';
 
@@ -27,7 +28,7 @@ export function JourneyCard({
   order = 1,
   disableAnimation = false
 }: JourneyCardProps) {
-  const animationDelay = `${order * 0.3}s`;
+  const animationDelay = `${getStaggerDelay(order - 1)}s`;
   const { title, description, date, year, url, items, location } = data;
 
   return (

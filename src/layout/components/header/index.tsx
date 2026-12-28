@@ -13,6 +13,7 @@ import { BurgerMenu } from '@/layout/components/burger-menu';
 import { ToggleThemeButton } from '@/shared/components';
 import { GTM_EVENTS, MENU_ITEM_ROUTES, ROUTES } from '@/shared/constants';
 import { animator } from '@/shared/helpers';
+import { getStaggerDelay } from '@/shared/helpers/stagger-delay';
 
 import styles from './header.module.scss';
 
@@ -43,10 +44,11 @@ export function Header() {
             <li
               key={`${title}-${id}-desktop`}
               onMouseEnter={() => setHoveredIndex(index)}
-              style={{ animationDelay: `${(index + 1) * 0.3}s` }}
+              style={{ animationDelay: `${getStaggerDelay(index)}s` }}
               className={clsx('relative', animator({ name: 'fadeIn', speed: 'slow' }))}
             >
               <Link
+                prefetch
                 href={url}
                 onClick={() => sendGTMEvent(GTM_EVENTS.MENU(title))}
                 className="bg-transparent px-4 py-3 whitespace-nowrap"
@@ -74,7 +76,7 @@ export function Header() {
           ))}
           <li
             key="theme-toggle-desktop"
-            className={clsx('ml-4', animator({ name: 'fadeIn', delay: '3s' }))}
+            className={clsx('ml-4', animator({ name: 'fadeIn' }))}
           >
             <ToggleThemeButton />
           </li>

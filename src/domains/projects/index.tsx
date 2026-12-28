@@ -9,6 +9,7 @@ import { ROUTES } from '@/shared/constants';
 import { animator } from '@/shared/helpers';
 import { getPageCanonical, resolvePage } from '@/shared/helpers/pagination';
 import { type RawSearchParams, firstSearchParam } from '@/shared/helpers/search-params';
+import { getStaggerDelay } from '@/shared/helpers/stagger-delay';
 
 import { ProjectCard, ProjectsFooter } from './components';
 
@@ -52,7 +53,11 @@ export async function ProjectsPage({ searchParams }: ProjectsPageProps) {
 
       <div className="mt-8 grid grid-cols-3 gap-4 overflow-hidden max-lg:grid-cols-2 max-md:grid-cols-1">
         {projects.map((item: ProjectItem, index: number) => (
-          <ProjectCard key={item.id} data={item} animationDelay={(index + 1) * 0.3} />
+          <ProjectCard
+            key={item.id}
+            data={item}
+            animationDelay={getStaggerDelay(index)}
+          />
         ))}
       </div>
 
@@ -61,7 +66,7 @@ export async function ProjectsPage({ searchParams }: ProjectsPageProps) {
       <div
         className={clsx(
           'mt-10 flex flex-col items-center justify-center gap-3 pt-4',
-          animator({ name: 'fadeIn', delay: '1s' })
+          animator({ name: 'fadeIn' })
         )}
       >
         <ProjectsFooter />

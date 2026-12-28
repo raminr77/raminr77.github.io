@@ -6,6 +6,7 @@ import { PAGE_SIZE, PageHeader, Pagination } from '@/shared/components';
 import { ROUTES } from '@/shared/constants';
 import { getPageCanonical, resolvePage } from '@/shared/helpers/pagination';
 import { type RawSearchParams, firstSearchParam } from '@/shared/helpers/search-params';
+import { getStaggerDelay } from '@/shared/helpers/stagger-delay';
 
 import { LensCard, LensEmptyBlock } from './components';
 
@@ -57,7 +58,7 @@ export async function LensPage({ searchParams }: LensPageProps) {
 
       <div className="mt-4 overflow-hidden grid grid-cols-3 max-md:grid-cols-1 max-lg:grid-cols-2 gap-2 z-0">
         {items.map((item: LensItem, index: number) => (
-          <LensCard key={item.id} data={item} animationDelay={(index + 1) * 0.3} />
+          <LensCard key={item.id} data={item} animationDelay={getStaggerDelay(index)} />
         ))}
       </div>
 

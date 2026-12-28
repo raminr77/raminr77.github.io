@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { ToastContainer } from 'react-toastify';
 
 import type { Metadata } from 'next';
@@ -145,7 +146,10 @@ export default function RootLayout({
           />
         )}
 
-        <ProgressBar />
+        {/* useSearchParams needs a boundary, otherwise static pages fail to prerender */}
+        <Suspense fallback={null}>
+          <ProgressBar />
+        </Suspense>
 
         <Image
           alt=""

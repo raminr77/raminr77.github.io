@@ -24,7 +24,7 @@ interface LensCardProps {
 
 export function LensCard({
   data,
-  animationDelay = 1,
+  animationDelay = 0,
   disabledAnimation = false
 }: LensCardProps) {
   const isClient = useIsClient();

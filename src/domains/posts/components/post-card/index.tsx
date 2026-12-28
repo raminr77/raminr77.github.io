@@ -21,7 +21,7 @@ interface PostCardProps {
 
 export function PostCard({
   data,
-  animationDelay = 1,
+  animationDelay = 0,
   disabledAnimation = false
 }: PostCardProps) {
   const { id, title, description, tags, date, isActive, category } = data;

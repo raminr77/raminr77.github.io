@@ -12,10 +12,13 @@ import { PERSONAL_DATA } from '@/data';
 import { ToggleThemeButton } from '@/shared/components';
 import { GTM_EVENTS, MENU_ITEM_ROUTES, ROUTES } from '@/shared/constants';
 import { animator, pageTitleGenerator } from '@/shared/helpers';
+import { getStaggerDelay } from '@/shared/helpers/stagger-delay';
 
 import { BurgerMenuToolsAnimation } from './burger-menu-tools-animation';
 import styles from './burger-menu.module.scss';
 
+// `animate__fast` runs at 80% of the 0.3s --animate-duration.
+const CLOSE_ANIMATION_MS = 240;
 const MENU_OUT_ANIMATION_CLASSES: string[] = animator({
   name: 'fadeOutUp',
   speed: 'fast'
@@ -36,12 +39,12 @@ export function BurgerMenu() {
       menuRef.current.classList.add(...MENU_OUT_ANIMATION_CLASSES);
       (menuRef.current.querySelectorAll('a') || []).forEach((item, index, list) => {
         item.classList.add(...LINK_ITEM_OUT_ANIMATION_CLASSES);
-        item.style.animationDelay = `${(list.length - index) * 0.1}s`;
+        item.style.animationDelay = `${getStaggerDelay(list.length - index - 1)}s`;
       });
       const timeOutId = setTimeout(() => {
         setIsActive(false);
         clearTimeout(timeOutId);
-      }, 500);
+      }, CLOSE_ANIMATION_MS);
     }
   };
 
@@ -75,9 +78,10 @@ export function BurgerMenu() {
               {MENU_ITEM_ROUTES.map(({ id, title, url }, index) => (
                 <Link
                   key={id}
+                  prefetch
                   href={url}
                   style={{
-                    animationDelay: `${index * 0.1}s`
+                    animationDelay: `${getStaggerDelay(index)}s`
                   }}
                   className={clsx(
                     styles['burger-menu__link'],
@@ -92,7 +96,7 @@ export function BurgerMenu() {
               {/* Toggle Theme */}
               <div
                 className={clsx(
-                  animator({ name: 'fadeIn', speed: 'fast', delay: '1s' }),
+                  animator({ name: 'fadeIn', speed: 'fast' }),
                   'w-4/5 relative flex justify-start items-center text-left mt-5'
                 )}
               >
@@ -109,7 +113,7 @@ export function BurgerMenu() {
           aria-label="Burger Menu Toggle"
           className={clsx(
             'relative h-12 w-12 rounded-full p-5',
-            animator({ name: 'fadeIn', delay: '1s' })
+            animator({ name: 'fadeIn' })
           )}
         >
           <div
@@ -145,9 +149,7 @@ export function BurgerMenu() {
         >
           {PERSONAL_DATA.fullName}
         </h3>
-        <p className={clsx('text-lg', animator({ name: 'fadeIn', delay: '1s' }))}>
-          {pageTitle}
-        </p>
+        <p className={clsx('text-lg', animator({ name: 'fadeIn' }))}>{pageTitle}</p>
       </div>
     </>
   );

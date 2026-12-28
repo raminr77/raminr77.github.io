@@ -92,14 +92,11 @@ export function AboutMePage() {
         speed={150}
         parentClassName={clsx(
           'w-full text-left text-4xl font-extrabold font-title',
-          animator({ name: 'fadeInUp', delay: '1s' })
+          animator({ name: 'fadeInUp' })
         )}
         text={`About ${PERSONAL_DATA.firstName}`}
       />
-      <p
-        className={clsx('mt-1 text-left text-xl', animator({ name: 'fadeInUp' }))}
-        style={{ animationDelay: '1.3s' }}
-      >
+      <p className={clsx('mt-1 text-left text-xl', animator({ name: 'fadeInUp' }))}>
         {`${PERSONAL_DATA.fullName} | ${PERSONAL_DATA.title}`}
       </p>
       <div
@@ -108,7 +105,6 @@ export function AboutMePage() {
           animator({ name: 'fadeIn' }),
           styles['about-me']
         )}
-        style={{ animationDelay: '1.5s' }}
       >
         {ABOUT_ME_DATA.content.map((item: AboutMeContentItem, index: number) => {
           if (item.type === ABOUT_ME_CONTENT_TYPE.component) {

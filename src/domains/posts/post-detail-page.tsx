@@ -68,6 +68,10 @@ interface Props {
   params: Promise<{ id: string }>;
 }
 
+export function generateStaticParams(): Array<{ id: string }> {
+  return getPosts().data.map(({ id }) => ({ id: String(id) }));
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id: postId } = await params;
   const post: Post | null = getPostContent(Number(postId));
