@@ -30,6 +30,16 @@ body {
   font-family: var(--font-text), Arial, Helvetica, sans-serif;
 }
 
+// Reserves the scrollbar's space up front so content doesn't shift when it appears or the
+// page scroll is locked. In the base layer so utilities can still override it.
+@layer base {
+  html,
+  textarea,
+  .overflow-y-auto {
+    scrollbar-gutter: stable;
+  }
+}
+
 button {
   cursor: pointer;
 }
