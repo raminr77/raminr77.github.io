@@ -10,7 +10,7 @@ export function Summary() {
   return (
     <div
       className={clsx(
-        'z-40 mb-4 flex w-11/12 max-w-screen-md flex-col items-center justify-center gap-4 overflow-y-auto p-5 leading-6 backdrop-blur-sm md:text-lg',
+        'z-40 mb-4 flex w-11/12 max-w-screen-md flex-col items-center justify-center gap-4 overflow-y-auto [scrollbar-gutter:stable_both-edges] p-5 leading-6 backdrop-blur-sm md:text-lg',
         animator({ name: 'fadeIn', delay: '2s' })
       )}
     >
